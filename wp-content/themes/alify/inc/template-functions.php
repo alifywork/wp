@@ -60,17 +60,17 @@ function alify_acf_excerpt( $excerpt, $post ) {
 add_filter( 'get_the_excerpt', 'alify_acf_excerpt', 10, 2 );
 
 function alify_nav_fallback( $args = null ) {
-	$menu_class = is_object( $args ) && ! empty( $args->menu_class ) ? $args->menu_class : 'navbar-nav';
+	$menu_class = is_object( $args ) && ! empty( $args->menu_class ) ? $args->menu_class : 'primary-nav-list';
 	$services   = get_posts( array( 'post_type' => 'alify_service', 'post_status' => 'publish', 'numberposts' => 6, 'orderby' => 'menu_order title', 'order' => 'ASC' ) );
 	$industries = get_terms( array( 'taxonomy' => 'alify_industry_category', 'hide_empty' => true, 'number' => 6, 'orderby' => 'name', 'order' => 'ASC' ) );
 
 	echo '<ul class="' . esc_attr( $menu_class ) . '">';
-	echo '<li class="nav-item menu-item-has-children"><a class="nav-link" href="' . esc_url( home_url( '/services/' ) ) . '">' . esc_html__( 'Services', 'alify' ) . '</a><ul class="sub-menu"><li><a href="' . esc_url( home_url( '/services/' ) ) . '">' . esc_html__( 'All services', 'alify' ) . '</a></li>';
+	echo '<li class="primary-nav-item menu-item-has-children"><a class="primary-nav-link" href="' . esc_url( home_url( '/services/' ) ) . '">' . esc_html__( 'Services', 'alify' ) . '</a><ul class="sub-menu"><li><a href="' . esc_url( home_url( '/services/' ) ) . '">' . esc_html__( 'All services', 'alify' ) . '</a></li>';
 	foreach ( $services as $service ) {
 		echo '<li><a href="' . esc_url( get_permalink( $service ) ) . '">' . esc_html( get_the_title( $service ) ) . '</a></li>';
 	}
 	echo '</ul></li>';
-	echo '<li class="nav-item menu-item-has-children"><a class="nav-link" href="' . esc_url( home_url( '/industries/' ) ) . '">' . esc_html__( 'Industries', 'alify' ) . '</a><ul class="sub-menu"><li><a href="' . esc_url( home_url( '/industries/' ) ) . '">' . esc_html__( 'All industries', 'alify' ) . '</a></li>';
+	echo '<li class="primary-nav-item menu-item-has-children"><a class="primary-nav-link" href="' . esc_url( home_url( '/industries/' ) ) . '">' . esc_html__( 'Industries', 'alify' ) . '</a><ul class="sub-menu"><li><a href="' . esc_url( home_url( '/industries/' ) ) . '">' . esc_html__( 'All industries', 'alify' ) . '</a></li>';
 	if ( ! is_wp_error( $industries ) ) {
 		foreach ( $industries as $industry ) {
 			$term_link = get_term_link( $industry );
@@ -80,9 +80,9 @@ function alify_nav_fallback( $args = null ) {
 		}
 	}
 	echo '</ul></li>';
-	echo '<li class="nav-item"><a class="nav-link" href="' . esc_url( home_url( '/work/' ) ) . '">' . esc_html__( 'Work', 'alify' ) . '</a></li>';
-	echo '<li class="nav-item"><a class="nav-link" href="' . esc_url( home_url( '/blog/' ) ) . '">' . esc_html__( 'Blog', 'alify' ) . '</a></li>';
-	echo '<li class="nav-item"><a class="nav-link" href="' . esc_url( home_url( '/contact/' ) ) . '">' . esc_html__( 'Contact', 'alify' ) . '</a></li>';
+	echo '<li class="primary-nav-item"><a class="primary-nav-link" href="' . esc_url( home_url( '/work/' ) ) . '">' . esc_html__( 'Work', 'alify' ) . '</a></li>';
+	echo '<li class="primary-nav-item"><a class="primary-nav-link" href="' . esc_url( home_url( '/blog/' ) ) . '">' . esc_html__( 'Blog', 'alify' ) . '</a></li>';
+	echo '<li class="primary-nav-item"><a class="primary-nav-link" href="' . esc_url( home_url( '/contact/' ) ) . '">' . esc_html__( 'Contact', 'alify' ) . '</a></li>';
 	echo '</ul>';
 }
 

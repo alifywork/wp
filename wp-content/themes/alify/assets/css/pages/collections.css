@@ -46,8 +46,18 @@
   color: var(--purple);
 }
 .collection-grid {
-  --bs-gutter-x: 1.2rem;
-  --bs-gutter-y: 1.4rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem 1.2rem;
+}
+.collection-grid-item {
+  width: auto;
+}
+@media (max-width: 991.98px) {
+  .collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 575.98px) {
+  .collection-grid { grid-template-columns: 1fr; }
 }
 .collection-card {
   display: flex;

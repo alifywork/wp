@@ -1,4 +1,8 @@
 <?php
+/**
+ * Template Name: ALIFY — Pricing
+ * Template Post Type: page
+ */
 /** Pricing landing page at /pricing/. */
 defined( 'ABSPATH' ) || exit;
 get_header();

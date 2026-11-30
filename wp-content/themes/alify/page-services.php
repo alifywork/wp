@@ -1,4 +1,8 @@
 <?php
+/**
+ * Template Name: ALIFY — Services
+ * Template Post Type: page
+ */
 /** Services landing page at /services/. */
 defined( 'ABSPATH' ) || exit;
 get_header();

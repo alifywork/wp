@@ -10,10 +10,10 @@ defined( 'ABSPATH' ) || exit;
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<a class="skip-link visually-hidden-focusable" href="#main-content"><?php esc_html_e( 'Skip to content', 'alify' ); ?></a>
+<a class="skip-link" href="#main-content"><?php esc_html_e( 'Skip to content', 'alify' ); ?></a>
 <div class="site-shell" id="alify-site-shell">
 	<header class="site-header">
-		<nav class="navbar navbar-expand-lg" aria-label="<?php esc_attr_e( 'Main navigation', 'alify' ); ?>">
+		<nav class="site-nav" aria-label="<?php esc_attr_e( 'Main navigation', 'alify' ); ?>">
 			<div class="container">
 				<div class="brand-lockup">
 					<?php if ( has_custom_logo() ) : the_custom_logo(); else : ?>
@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 					<?php endif; ?>
 				</div>
 				<div class="desktop-navigation">
-					<?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_id' => 'alify-main-menu', 'menu_class' => 'navbar-nav align-items-lg-center', 'fallback_cb' => 'alify_nav_fallback', 'depth' => 2 ) ); ?>
+					<?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_id' => 'alify-main-menu', 'menu_class' => 'primary-nav-list', 'fallback_cb' => 'alify_nav_fallback', 'depth' => 2 ) ); ?>
 				</div>
 				<button class="about-drawer-toggle" type="button" data-panel-open="alify-about-drawer" aria-controls="alify-about-drawer" aria-expanded="false">
 					<?php esc_html_e( 'About ALIFY', 'alify' ); ?><?php echo alify_icon( 'plus', 'about-toggle-icon' ); ?>

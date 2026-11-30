@@ -19,10 +19,6 @@
       event.preventDefault();
       target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
 
-      var collapse = document.querySelector('.navbar-collapse.show');
-      if (collapse && window.bootstrap) {
-        window.bootstrap.Collapse.getOrCreateInstance(collapse).hide();
-      }
     });
   });
 }());

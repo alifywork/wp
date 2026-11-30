@@ -1,4 +1,8 @@
 <?php
+/**
+ * Template Name: ALIFY — Process
+ * Template Post Type: page
+ */
 /** Our Process page. */
 defined( 'ABSPATH' ) || exit;
 get_header();

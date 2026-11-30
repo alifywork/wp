@@ -1,4 +1,8 @@
 <?php
+/**
+ * Template Name: ALIFY — Case Studies
+ * Template Post Type: page
+ */
 /** Case studies landing page at /case-studies/. */
 defined( 'ABSPATH' ) || exit;
 get_header();

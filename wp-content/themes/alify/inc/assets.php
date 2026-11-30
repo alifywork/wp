@@ -19,9 +19,8 @@ function alify_enqueue_assets() {
 	wp_enqueue_style( 'alify-content', $css . '/pages/content.css', array( 'alify-footer' ), $ver );
 	wp_enqueue_style( 'alify-site-controls', $css . '/components/site-controls.css', array( 'alify-content' ), $ver );
 
-	wp_enqueue_script( 'alify-bootstrap', $uri . '/vendor/bootstrap/bootstrap.bundle.min.js', array(), '5.3.9', true );
 	wp_enqueue_script( 'alify-header', $uri . '/js/core/header.js', array(), $ver, true );
-	wp_enqueue_script( 'alify-navigation', $uri . '/js/core/navigation.js', array( 'alify-bootstrap' ), $ver, true );
+	wp_enqueue_script( 'alify-navigation', $uri . '/js/core/navigation.js', array(), $ver, true );
 	wp_enqueue_script( 'alify-site-controls', $uri . '/js/core/site-controls.js', array( 'alify-navigation' ), $ver, true );
 
 	if ( is_front_page() ) {
@@ -29,9 +28,11 @@ function alify_enqueue_assets() {
 		wp_enqueue_style( 'alify-home-services', $css . '/sections/services.css', array( 'alify-hero' ), $ver );
 		wp_enqueue_style( 'alify-about', $css . '/sections/about.css', array( 'alify-home-services' ), $ver );
 		wp_enqueue_style( 'alify-contact', $css . '/sections/contact.css', array( 'alify-about' ), $ver );
+		wp_enqueue_style( 'alify-home', $css . '/sections/home.css', array( 'alify-contact' ), $ver );
 		wp_enqueue_script( 'alify-gsap', $uri . '/vendor/gsap/gsap.min.js', array(), '3.15.1', true );
 		wp_enqueue_script( 'alify-home-hero', $uri . '/js/sections/hero.js', array( 'alify-gsap' ), $ver, true );
 		wp_enqueue_script( 'alify-section-reveals', $uri . '/js/sections/reveal.js', array( 'alify-gsap' ), $ver, true );
+		wp_enqueue_script( 'alify-home-interactions', $uri . '/js/sections/home.js', array(), $ver, true );
 	}
 
 	$collection_pages = array( 'services', 'work', 'industries', 'case-studies' );

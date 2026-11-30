@@ -1,8 +1,12 @@
 .pricing-grid {
-  --bs-gutter-x: 1rem;
-  --bs-gutter-y: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
+  gap: 1rem;
 }
+.pricing-grid-item { width: auto; }
+@media (max-width: 991.98px) { .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 575.98px) { .pricing-grid { grid-template-columns: 1fr; } }
 .pricing-card {
   position: relative;
   display: flex;

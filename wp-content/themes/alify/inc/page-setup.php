@@ -3,22 +3,34 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ALIFY_PAGE_SETUP_VERSION', '1.2.0' );
+define( 'ALIFY_PAGE_SETUP_VERSION', '1.4.0' );
 
 function alify_create_starter_pages() {
 	$pages = array(
-		array( 'title' => __( 'Home', 'alify' ), 'slug' => 'home', 'menu_order' => 0 ),
-		array( 'title' => __( 'Services', 'alify' ), 'slug' => 'services', 'menu_order' => 1 ),
+		array( 'title' => __( 'Home', 'alify' ), 'slug' => 'home', 'menu_order' => 0, 'template' => 'page-home.php' ),
+		array( 'title' => __( 'Services', 'alify' ), 'slug' => 'services', 'menu_order' => 1, 'template' => 'page-services.php' ),
 		array( 'title' => __( 'Work', 'alify' ), 'slug' => 'work', 'menu_order' => 2 ),
-		array( 'title' => __( 'Industries', 'alify' ), 'slug' => 'industries', 'menu_order' => 3 ),
-		array( 'title' => __( 'Case Studies', 'alify' ), 'slug' => 'case-studies', 'menu_order' => 4 ),
-		array( 'title' => __( 'Testimonials', 'alify' ), 'slug' => 'testimonials', 'menu_order' => 5 ),
-		array( 'title' => __( 'FAQs', 'alify' ), 'slug' => 'faqs', 'menu_order' => 6 ),
-		array( 'title' => __( 'Pricing', 'alify' ), 'slug' => 'pricing', 'menu_order' => 7 ),
-		array( 'title' => __( 'About', 'alify' ), 'slug' => 'about', 'menu_order' => 8 ),
-		array( 'title' => __( 'Contact', 'alify' ), 'slug' => 'contact', 'menu_order' => 9 ),
-		array( 'title' => __( 'Our Process', 'alify' ), 'slug' => 'process', 'menu_order' => 10 ),
-		array( 'title' => __( 'Blog', 'alify' ), 'slug' => 'blog', 'menu_order' => 11 ),
+		array( 'title' => __( 'Industries', 'alify' ), 'slug' => 'industries', 'menu_order' => 3, 'template' => 'page-industries.php' ),
+		array( 'title' => __( 'Case Studies', 'alify' ), 'slug' => 'case-studies', 'menu_order' => 4, 'template' => 'page-case-studies.php' ),
+		array( 'title' => __( 'Testimonials', 'alify' ), 'slug' => 'testimonials', 'menu_order' => 5, 'template' => 'page-testimonials.php' ),
+		array( 'title' => __( 'FAQs', 'alify' ), 'slug' => 'faqs', 'menu_order' => 6, 'template' => 'page-faq.php' ),
+		array( 'title' => __( 'Pricing', 'alify' ), 'slug' => 'pricing', 'menu_order' => 7, 'template' => 'page-pricing.php' ),
+		array( 'title' => __( 'About', 'alify' ), 'slug' => 'about', 'menu_order' => 8, 'template' => 'page-about-us.php' ),
+		array( 'title' => __( 'Contact', 'alify' ), 'slug' => 'contact', 'menu_order' => 9, 'template' => 'page-contact-us.php' ),
+		array( 'title' => __( 'Our Process', 'alify' ), 'slug' => 'process', 'menu_order' => 10, 'template' => 'page-process.php' ),
+		array( 'title' => __( 'Blog', 'alify' ), 'slug' => 'blog', 'menu_order' => 11, 'template' => 'page-blog.php' ),
+		array( 'title' => __( 'Book a Call', 'alify' ), 'slug' => 'book-a-call', 'menu_order' => 14, 'template' => 'page-book-a-call.php' ),
+		array( 'title' => __( 'Get a Quote', 'alify' ), 'slug' => 'get-a-quote', 'menu_order' => 15, 'template' => 'page-get-a-quote.php' ),
+		array( 'title' => __( 'Let’s Get Started', 'alify' ), 'slug' => 'lets-get-started', 'menu_order' => 16, 'template' => 'page-lets-get-started.php' ),
+		array( 'title' => __( 'Portfolio', 'alify' ), 'slug' => 'portfolio', 'menu_order' => 17, 'template' => 'page-portfolio.php' ),
+		array( 'title' => __( 'Industry Detail', 'alify' ), 'slug' => 'industry-detail', 'menu_order' => 18, 'template' => 'page-industry.php' ),
+		array( 'title' => __( 'Legal', 'alify' ), 'slug' => 'legal', 'menu_order' => 19, 'template' => 'page-legal.php' ),
+		array( 'title' => __( '404 Page Content', 'alify' ), 'slug' => '404-content', 'menu_order' => 20, 'post_status' => 'draft', 'template' => 'page-404.php' ),
+		array( 'title' => __( 'Thank You', 'alify' ), 'slug' => 'thank-you', 'menu_order' => 21, 'template' => 'page-thank-you.php' ),
+		array( 'title' => __( 'Service Detail Fields', 'alify' ), 'slug' => 'service-detail', 'menu_order' => 22, 'post_status' => 'draft', 'template' => 'page-service.php' ),
+		array( 'title' => __( 'Single Blog Post Fields', 'alify' ), 'slug' => 'single-blog-post', 'menu_order' => 23, 'post_status' => 'draft', 'template' => 'page-single-blog-post.php' ),
+		array( 'title' => __( 'Single Case Study Fields', 'alify' ), 'slug' => 'single-case-study', 'menu_order' => 24, 'post_status' => 'draft', 'template' => 'page-single-case-study.php' ),
+		array( 'title' => __( 'Single Project Fields', 'alify' ), 'slug' => 'single-project', 'menu_order' => 25, 'post_status' => 'draft', 'template' => 'page-single-project.php' ),
 		array( 'title' => __( 'Privacy Policy', 'alify' ), 'slug' => 'privacy-policy', 'menu_order' => 12, 'post_status' => 'draft' ),
 		array( 'title' => __( 'Terms & Conditions', 'alify' ), 'slug' => 'terms-conditions', 'menu_order' => 13, 'post_status' => 'draft' ),
 	);
@@ -28,6 +40,12 @@ function alify_create_starter_pages() {
 		$existing_page = get_page_by_path( $page_data['slug'], OBJECT, 'page' );
 		if ( $existing_page instanceof WP_Post ) {
 			$page_ids[ $page_data['slug'] ] = (int) $existing_page->ID;
+			if ( ! empty( $page_data['template'] ) ) {
+				$current_template = get_post_meta( $existing_page->ID, '_wp_page_template', true );
+				if ( ! $current_template || 'default' === $current_template ) {
+					update_post_meta( $existing_page->ID, '_wp_page_template', $page_data['template'] );
+				}
+			}
 			continue;
 		}
 
@@ -53,6 +71,9 @@ function alify_create_starter_pages() {
 			return false;
 		}
 		$page_ids[ $page_data['slug'] ] = (int) $new_page;
+		if ( ! empty( $page_data['template'] ) ) {
+			update_post_meta( (int) $new_page, '_wp_page_template', $page_data['template'] );
+		}
 	}
 
 	$home_id   = isset( $page_ids['home'] ) ? $page_ids['home'] : 0;

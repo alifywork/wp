@@ -23,7 +23,7 @@ add_action( 'after_setup_theme', 'alify_setup' );
 
 function alify_nav_item_class( $classes, $item, $args ) {
 	if ( isset( $args->theme_location ) && 'primary' === $args->theme_location ) {
-		$classes[] = 'nav-item';
+		$classes[] = 'primary-nav-item';
 	}
 	return $classes;
 }
@@ -31,7 +31,7 @@ add_filter( 'nav_menu_css_class', 'alify_nav_item_class', 10, 3 );
 
 function alify_nav_link_attributes( $atts, $item, $args ) {
 	if ( isset( $args->theme_location ) && 'primary' === $args->theme_location ) {
-		$atts['class'] = isset( $atts['class'] ) ? $atts['class'] . ' nav-link' : 'nav-link';
+		$atts['class'] = isset( $atts['class'] ) ? $atts['class'] . ' primary-nav-link' : 'primary-nav-link';
 	}
 	return $atts;
 }

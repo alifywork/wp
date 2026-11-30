@@ -30,9 +30,9 @@ $query = new WP_Query( array(
 		<?php if ( $page_body ) : ?><div class="collection-description"><?php echo wp_kses_post( $page_body ); ?></div><?php endif; ?>
 	</header>
 	<?php if ( ! is_wp_error( $terms ) && $terms ) : ?><nav class="term-filters" aria-label="<?php esc_attr_e( 'Browse by category', 'alify' ); ?>"><a class="term-filter" href="<?php echo esc_url( get_permalink() ); ?>"><?php esc_html_e( 'All', 'alify' ); ?></a><?php foreach ( $terms as $term ) : ?><a class="term-filter" href="<?php echo esc_url( get_term_link( $term ) ); ?>"><?php echo esc_html( $term->name ); ?></a><?php endforeach; ?></nav><?php endif; ?>
-	<?php if ( $query->have_posts() ) : ?><div class="row g-4 collection-grid">
+	<?php if ( $query->have_posts() ) : ?><div class="row collection-grid">
 		<?php while ( $query->have_posts() ) : $query->the_post(); $image = alify_image_url( alify_get_field( $config['image'] ) ); ?>
-			<article <?php post_class( 'col-md-6 col-lg-4' ); ?>><a class="collection-card" href="<?php the_permalink(); ?>">
+			<article <?php post_class( 'col collection-grid-item' ); ?>><a class="collection-card" href="<?php the_permalink(); ?>">
 				<div class="collection-card-image"><?php if ( $image ) : ?><img src="<?php echo esc_url( $image ); ?>" alt="" loading="lazy"><?php else : ?><span class="collection-card-placeholder" aria-hidden="true">ALIFY<span><?php echo alify_icon( 'arrow-up-right' ); ?></span></span><?php endif; ?></div>
 				<?php if ( $config['taxonomy'] ) : $post_terms = get_the_terms( get_the_ID(), $config['taxonomy'] ); if ( $post_terms && ! is_wp_error( $post_terms ) ) : ?><p class="card-kicker"><?php echo esc_html( implode( ' · ', wp_list_pluck( $post_terms, 'name' ) ) ); ?></p><?php endif; endif; ?>
 				<h2><?php the_title(); ?></h2><p class="card-description"><?php echo esc_html( alify_get_field( $config['intro'], '' ) ); ?></p>
