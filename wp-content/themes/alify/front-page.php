@@ -1,5 +1,5 @@
 <?php
-/** ACF-powered studio home page. */
+/** ACF-powered ALIFY home page. */
 defined( 'ABSPATH' ) || exit;
 get_header();
 ?>

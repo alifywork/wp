@@ -13,8 +13,8 @@ function alify_register_page_acf_fields() {
 			'key' => 'group_alify_about_page',
 			'title' => __( 'ALIFY — About page details', 'alify' ),
 			'fields' => array(
-				alify_content_field( 'about_page_image', __( 'Studio image', 'alify' ), 'alify_about_page_image', 'image', array( 'return_format' => 'array', 'preview_size' => 'large' ) ),
-				alify_content_field( 'about_page_stats', __( 'Studio facts', 'alify' ), 'alify_about_page_stats', 'repeater', array( 'layout' => 'table', 'button_label' => __( 'Add fact', 'alify' ), 'sub_fields' => array(
+				alify_content_field( 'about_page_image', __( 'About image', 'alify' ), 'alify_about_page_image', 'image', array( 'return_format' => 'array', 'preview_size' => 'large' ) ),
+				alify_content_field( 'about_page_stats', __( 'About details', 'alify' ), 'alify_about_page_stats', 'repeater', array( 'layout' => 'table', 'button_label' => __( 'Add fact', 'alify' ), 'sub_fields' => array(
 					alify_content_field( 'about_stat_value', __( 'Value', 'alify' ), 'value', 'text' ),
 					alify_content_field( 'about_stat_label', __( 'Description', 'alify' ), 'label', 'text' ),
 				) ) ),

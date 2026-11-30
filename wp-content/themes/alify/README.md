@@ -26,7 +26,7 @@ The theme creates these WordPress Pages on first activation (or on the next admi
 | Testimonials | `/testimonials/` | Testimonial CPT | **No single URL** | — |
 | FAQs | `/faqs/` | FAQ CPT | **No single URL** | — |
 | Pricing | `/pricing/` | Pricing CPT | **No single URL** | — |
-| About | `/about/` | ACF-managed studio story | — | — |
+| About | `/about/` | ACF-managed ALIFY story | — | — |
 | Contact | `/contact/` | ACF details + native inquiry form | — | — |
 | Our Process | `/process/` | ACF-managed project steps | — | — |
 | Blog | `/blog/` | WordPress posts index | WordPress post permalink settings | — |
@@ -44,7 +44,7 @@ The **ALIFY — Home page** group is registered in `inc/acf-fields.php` and only
 - **Other pages:** eyebrow, intro, and body are managed through the ALIFY — Page content fields
 - **Posts:** introduction and article body are managed through ALIFY — Article content; archive cards use the ACF intro/body as excerpts
 
-Templates supply polished starter copy if a field is empty. The About page has editable image and repeatable studio facts; Contact has editable contact details and a native, nonce-protected inquiry form delivered through `wp_mail()`; Our Process has repeatable editable steps. Blog uses the WordPress posts index and article ACF fields. The Privacy Policy and Terms & Conditions Pages are intentionally created as drafts so the site owner can add accurate, jurisdiction-specific legal copy before publishing. To keep the design easy to evolve, homepage sections live in their own files under `template-parts/sections/`; page listings and single-entry layouts are separated under `template-parts/collections/` and `template-parts/singles/`. Styles are split by component in `assets/css/`.
+Templates supply polished starter copy if a field is empty. The About page has editable image and repeatable About details; Contact has editable contact details and a native, nonce-protected inquiry form delivered through `wp_mail()`; Our Process has repeatable editable steps. Blog uses the WordPress posts index and article ACF fields. The Privacy Policy and Terms & Conditions Pages are intentionally created as drafts so the site owner can add accurate, jurisdiction-specific legal copy before publishing. To keep the design easy to evolve, homepage sections live in their own files under `template-parts/sections/`; page listings and single-entry layouts are separated under `template-parts/collections/` and `template-parts/singles/`. Styles are split by component in `assets/css/`.
 
 ## Brand assets, tokens, and code organization
 - Brand logos are in `assets/images/logo/`: `dark-logo.png` is used on light surfaces and in the footer, `sticky-logo.png` replaces it after scrolling, and `light-logo.png` appears on the dark contact panel.

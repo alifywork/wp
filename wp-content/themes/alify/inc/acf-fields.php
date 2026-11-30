@@ -13,7 +13,7 @@ function alify_register_acf_fields() {
 		'title' => __( 'ALIFY — Home page', 'alify' ),
 		'fields' => array(
 			array( 'key' => 'field_alify_home_tab_hero', 'label' => __( 'Hero', 'alify' ), 'type' => 'tab', 'placement' => 'top' ),
-			array( 'key' => 'field_alify_eyebrow', 'label' => __( 'Eyebrow', 'alify' ), 'name' => 'alify_hero_eyebrow', 'type' => 'text', 'default_value' => 'Independent digital studio · Karachi & everywhere' ),
+			array( 'key' => 'field_alify_eyebrow', 'label' => __( 'Eyebrow', 'alify' ), 'name' => 'alify_hero_eyebrow', 'type' => 'text', 'default_value' => 'ALIFY · Karachi & everywhere' ),
 			array( 'key' => 'field_alify_title', 'label' => __( 'Headline', 'alify' ), 'name' => 'alify_hero_title', 'type' => 'textarea', 'rows' => 2, 'default_value' => 'Make your next big idea impossible to ignore.' ),
 			array( 'key' => 'field_alify_lead', 'label' => __( 'Intro', 'alify' ), 'name' => 'alify_hero_intro', 'type' => 'textarea', 'rows' => 3, 'default_value' => 'We turn ambitious brands into digital experiences people remember — and businesses people choose.' ),
 			array( 'key' => 'field_alify_hero_cta', 'label' => __( 'Primary button label', 'alify' ), 'name' => 'alify_hero_cta_label', 'type' => 'text', 'default_value' => 'Start a project' ),

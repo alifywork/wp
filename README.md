@@ -1,6 +1,6 @@
 # ALIFY WordPress theme
 
-An original, mobile-first WordPress theme for ALIFY — a modern digital studio. Built as a lightweight bespoke theme, not as a page-builder project.
+An original, mobile-first WordPress theme for ALIFY. Built as a lightweight bespoke theme, not as a page-builder project.
 
 ## Stack
 - WordPress theme templates with separated PHP modules and section partials

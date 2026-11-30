@@ -1,6 +1,6 @@
 <?php
 /** Homepage hero. */
-$eyebrow = alify_get_field( 'alify_hero_eyebrow', __( 'Independent digital studio · Karachi & everywhere', 'alify' ) );
+$eyebrow = alify_get_field( 'alify_hero_eyebrow', __( 'ALIFY · Karachi & everywhere', 'alify' ) );
 $title   = alify_get_field( 'alify_hero_title', __( 'Make your next big idea impossible to ignore.', 'alify' ) );
 $intro   = alify_get_field( 'alify_hero_intro', __( 'We turn ambitious brands into digital experiences people remember — and businesses people choose.', 'alify' ) );
 $label   = alify_get_field( 'alify_hero_cta_label', __( 'Start a project', 'alify' ) );
