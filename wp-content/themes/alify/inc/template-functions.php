@@ -52,7 +52,8 @@ add_filter( 'get_the_excerpt', 'alify_acf_excerpt', 10, 2 );
 
 function alify_nav_fallback() {
 	echo '<ul class="navbar-nav ms-lg-auto align-items-lg-center gap-lg-4">';
-	echo '<li class="nav-item"><a class="nav-link" href="' . esc_url( home_url( '/#services' ) ) . '">' . esc_html__( 'What we do', 'alify' ) . '</a></li>';
+	echo '<li class="nav-item"><a class="nav-link" href="' . esc_url( home_url( '/services/' ) ) . '">' . esc_html__( 'Services', 'alify' ) . '</a></li>';
+	echo '<li class="nav-item"><a class="nav-link" href="' . esc_url( home_url( '/work/' ) ) . '">' . esc_html__( 'Work', 'alify' ) . '</a></li>';
 	echo '<li class="nav-item"><a class="nav-link" href="' . esc_url( home_url( '/#about' ) ) . '">' . esc_html__( 'About', 'alify' ) . '</a></li>';
 	echo '<li class="nav-item"><a class="nav-link" href="' . esc_url( home_url( '/#contact' ) ) . '">' . esc_html__( 'Contact', 'alify' ) . '</a></li>';
 	echo '</ul>';

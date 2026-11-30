@@ -15,3 +15,5 @@ require_once ALIFY_DIR . '/inc/theme-setup.php';
 require_once ALIFY_DIR . '/inc/assets.php';
 require_once ALIFY_DIR . '/inc/template-functions.php';
 require_once ALIFY_DIR . '/inc/acf-fields.php';
+require_once ALIFY_DIR . '/inc/content-types.php';
+require_once ALIFY_DIR . '/inc/acf-content-types.php';

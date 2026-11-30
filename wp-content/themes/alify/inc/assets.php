@@ -15,7 +15,12 @@ function alify_enqueue_assets() {
 	wp_enqueue_style( 'alify-home', $css . '/home.css', array( 'alify-header' ), $ver );
 	wp_enqueue_style( 'alify-footer', $css . '/footer.css', array( 'alify-home' ), $ver );
 	wp_enqueue_style( 'alify-content', $css . '/content.css', array( 'alify-footer' ), $ver );
-	wp_enqueue_style( 'alify-responsive', $css . '/responsive.css', array( 'alify-content' ), $ver );
+	wp_enqueue_style( 'alify-collections', $css . '/collections.css', array( 'alify-content' ), $ver );
+	wp_enqueue_style( 'alify-singles', $css . '/singles.css', array( 'alify-collections' ), $ver );
+	wp_enqueue_style( 'alify-testimonials', $css . '/testimonials.css', array( 'alify-singles' ), $ver );
+	wp_enqueue_style( 'alify-faqs', $css . '/faqs.css', array( 'alify-testimonials' ), $ver );
+	wp_enqueue_style( 'alify-pricing', $css . '/pricing.css', array( 'alify-faqs' ), $ver );
+	wp_enqueue_style( 'alify-responsive', $css . '/responsive.css', array( 'alify-pricing' ), $ver );
 
 	wp_enqueue_script( 'alify-bootstrap', $uri . '/vendor/bootstrap/bootstrap.bundle.min.js', array(), '5.3.9', true );
 	wp_enqueue_script( 'alify-gsap', $uri . '/vendor/gsap/gsap.min.js', array(), '3.15.1', true );

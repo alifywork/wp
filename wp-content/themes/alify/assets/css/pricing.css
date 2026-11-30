@@ -1,0 +1,82 @@
+.pricing-grid {
+  --bs-gutter-x: 1rem;
+  --bs-gutter-y: 1rem;
+  align-items: stretch;
+}
+.pricing-card {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: 31px 28px 27px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: #fff;
+}
+.pricing-card.is-featured {
+  border-color: var(--purple);
+  box-shadow: 0 16px 40px rgba(51, 40, 126, .1);
+}
+.pricing-featured-label {
+  align-self: flex-start;
+  margin: -2px 0 18px;
+  padding: 5px 10px;
+  border-radius: 50px;
+  background: var(--lime);
+  color: var(--ink);
+  font-family: var(--font-accent);
+  font-size: .62rem;
+  font-weight: 600;
+}
+.pricing-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.55rem;
+}
+.pricing-description {
+  min-height: 51px;
+  margin: 0 0 19px;
+  color: var(--muted);
+  font-size: .82rem;
+}
+.pricing-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 19px;
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -.07em;
+}
+.pricing-amount span {
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: .75rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.pricing-features {
+  display: grid;
+  gap: 11px;
+  margin: 0 0 27px;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+.pricing-features li {
+  position: relative;
+  padding-left: 23px;
+  color: #5f5b70;
+  font-size: .8rem;
+}
+.pricing-features li::before {
+  position: absolute;
+  left: 0;
+  color: var(--purple);
+  content: '✓';
+  font-weight: 700;
+}
+.pricing-button {
+  justify-content: space-between;
+  margin-top: auto;
+}

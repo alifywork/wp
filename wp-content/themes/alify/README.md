@@ -13,6 +13,21 @@
 
 The theme disables Gutenberg/block editor and removes the normal page/post content editor. Create page content using ACF Pro fields rather than a builder. The page editor is intentionally not replaced by another plugin.
 
+## Collection pages and clean URL map
+Create these WordPress Pages with the exact slugs below. The theme's `page-{slug}.php` templates are selected automatically; the page itself owns the root URL. Do not create child Pages beneath these collection pages.
+
+| WordPress Page | Page URL | ACF collection shown | Single entry URL | Taxonomy URL base |
+| --- | --- | --- | --- | --- |
+| Services | `/services/` | Service CPT | `/services/{service}/` | — |
+| Work | `/work/` | Work CPT | `/work/{work}/` | `/work-category/{term}/`, `/work-tag/{term}/` |
+| Industries | `/industries/` | Industry CPT | `/industries/{industry}/` | `/industry-type/{term}/` |
+| Case Studies | `/case-studies/` | Case Study CPT | `/case-studies/{case-study}/` | `/case-study-category/{term}/` |
+| Testimonials | `/testimonials/` | Testimonial CPT | **No single URL** | — |
+| FAQs | `/faqs/` | FAQ CPT | **No single URL** | — |
+| Pricing | `/pricing/` | Pricing CPT | **No single URL** | — |
+
+The first four CPTs have `has_archive` disabled: the static Page owns the root, while CPT singles use the same base plus an item slug. Taxonomies use their own distinct roots. Testimonials, FAQs, and Pricing have rewrite rules, public single queries, and archive routes disabled; their entries appear only on their corresponding collection page. After deploying or changing these routes, save **Settings → Permalinks** once if WordPress has stale rewrite rules.
+
 ## Homepage fields
 The **ALIFY — Home page** group is registered in `inc/acf-fields.php` and only appears on the page selected as the static front page.
 - **Hero:** eyebrow, heading, intro, CTA label/URL, optional visual
@@ -22,7 +37,7 @@ The **ALIFY — Home page** group is registered in `inc/acf-fields.php` and only
 - **Other pages:** eyebrow, intro, and body are managed through the ALIFY — Page content fields
 - **Posts:** introduction and article body are managed through ALIFY — Article content; archive cards use the ACF intro/body as excerpts
 
-Templates supply polished starter copy if a field is empty. To keep the design easy to evolve, sections live in their own files under `template-parts/sections/` and the related presentation rules in `assets/css/theme.css`.
+Templates supply polished starter copy if a field is empty. To keep the design easy to evolve, homepage sections live in their own files under `template-parts/sections/`; page listings and single-entry layouts are separated under `template-parts/collections/` and `template-parts/singles/`. Styles are split by component in `assets/css/`.
 
 ## Local libraries and typography
 Bootstrap CSS/JS, GSAP core, and Manrope / Montserrat / Poppins in WOFF and WOFF2 formats are in `assets/vendor/`. No CDN calls are made. Vendor versions and license pointers are documented in `assets/vendor/README.txt`; retain their license notices when redistributing.
