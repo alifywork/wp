@@ -7,7 +7,7 @@
 ## Setup
 1. Upload/clone this `alify` directory to `wp-content/themes/alify`.
 2. Activate ACF Pro, then activate ALIFY.
-3. Activate ALIFY. On first activation (or the next admin visit), it creates the Home and collection Pages once; Home is selected as the static front page only if no front page is already configured. Existing Pages with matching slugs are reused and never overwritten.
+3. Activate ALIFY. On first activation (or the next admin visit), it creates Home, collection, About, Contact, Our Process, Blog, Privacy Policy, and Terms & Conditions Pages once; the two legal Pages start as drafts for review. Home is selected as the static front page only if no front page is already configured, and Blog becomes the posts page only if none is already selected. Existing Pages with matching slugs are reused and never overwritten.
 4. Review the generated Pages and their ACF fields under **Pages**.
 5. Add and assign a navigation menu at **Appearance → Menus → Primary navigation**. Add a footer menu if needed.
 6. Optionally add a custom logo at **Appearance → Customize → Site Identity**; the supplied ALIFY logos are used by default.
@@ -26,6 +26,12 @@ The theme creates these WordPress Pages on first activation (or on the next admi
 | Testimonials | `/testimonials/` | Testimonial CPT | **No single URL** | — |
 | FAQs | `/faqs/` | FAQ CPT | **No single URL** | — |
 | Pricing | `/pricing/` | Pricing CPT | **No single URL** | — |
+| About | `/about/` | ACF-managed studio story | — | — |
+| Contact | `/contact/` | ACF details + native inquiry form | — | — |
+| Our Process | `/process/` | ACF-managed project steps | — | — |
+| Blog | `/blog/` | WordPress posts index | WordPress post permalink settings | — |
+| Privacy Policy | `/privacy-policy/` | Legal Page, created as a draft | — | — |
+| Terms & Conditions | `/terms-conditions/` | Legal Page, created as a draft | — | — |
 
 All four public single CPTs have `has_archive` disabled so the static Page owns the collection root. Work, Industry, and Case Study entries include their ACF Pro **Primary category/type — URL segment** in the permalink; choosing it also associates that term with the entry. Taxonomies keep their own distinct archive roots. Testimonials, FAQs, and Pricing have rewrite rules, public single queries, and archive routes disabled; their entries appear only on their corresponding collection page. After deploying or changing these routes, save **Settings → Permalinks** once if WordPress has stale rewrite rules.
 
@@ -38,7 +44,7 @@ The **ALIFY — Home page** group is registered in `inc/acf-fields.php` and only
 - **Other pages:** eyebrow, intro, and body are managed through the ALIFY — Page content fields
 - **Posts:** introduction and article body are managed through ALIFY — Article content; archive cards use the ACF intro/body as excerpts
 
-Templates supply polished starter copy if a field is empty. To keep the design easy to evolve, homepage sections live in their own files under `template-parts/sections/`; page listings and single-entry layouts are separated under `template-parts/collections/` and `template-parts/singles/`. Styles are split by component in `assets/css/`.
+Templates supply polished starter copy if a field is empty. The About page has editable image and repeatable studio facts; Contact has editable contact details and a native, nonce-protected inquiry form delivered through `wp_mail()`; Our Process has repeatable editable steps. Blog uses the WordPress posts index and article ACF fields. The Privacy Policy and Terms & Conditions Pages are intentionally created as drafts so the site owner can add accurate, jurisdiction-specific legal copy before publishing. To keep the design easy to evolve, homepage sections live in their own files under `template-parts/sections/`; page listings and single-entry layouts are separated under `template-parts/collections/` and `template-parts/singles/`. Styles are split by component in `assets/css/`.
 
 ## Brand assets, tokens, and code organization
 - Brand logos are in `assets/images/logo/`: `dark-logo.png` is used on light surfaces and in the footer, `sticky-logo.png` replaces it after scrolling, and `light-logo.png` appears on the dark contact panel.

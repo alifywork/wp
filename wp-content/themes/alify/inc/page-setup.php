@@ -3,7 +3,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ALIFY_PAGE_SETUP_VERSION', '1.1.0' );
+define( 'ALIFY_PAGE_SETUP_VERSION', '1.2.0' );
 
 function alify_create_starter_pages() {
 	$pages = array(
@@ -15,6 +15,12 @@ function alify_create_starter_pages() {
 		array( 'title' => __( 'Testimonials', 'alify' ), 'slug' => 'testimonials', 'menu_order' => 5 ),
 		array( 'title' => __( 'FAQs', 'alify' ), 'slug' => 'faqs', 'menu_order' => 6 ),
 		array( 'title' => __( 'Pricing', 'alify' ), 'slug' => 'pricing', 'menu_order' => 7 ),
+		array( 'title' => __( 'About', 'alify' ), 'slug' => 'about', 'menu_order' => 8 ),
+		array( 'title' => __( 'Contact', 'alify' ), 'slug' => 'contact', 'menu_order' => 9 ),
+		array( 'title' => __( 'Our Process', 'alify' ), 'slug' => 'process', 'menu_order' => 10 ),
+		array( 'title' => __( 'Blog', 'alify' ), 'slug' => 'blog', 'menu_order' => 11 ),
+		array( 'title' => __( 'Privacy Policy', 'alify' ), 'slug' => 'privacy-policy', 'menu_order' => 12, 'post_status' => 'draft' ),
+		array( 'title' => __( 'Terms & Conditions', 'alify' ), 'slug' => 'terms-conditions', 'menu_order' => 13, 'post_status' => 'draft' ),
 	);
 	$page_ids = array();
 
@@ -27,7 +33,7 @@ function alify_create_starter_pages() {
 
 		$new_page = wp_insert_post( array(
 			'post_type' => 'page',
-			'post_status' => 'publish',
+			'post_status' => isset( $page_data['post_status'] ) ? $page_data['post_status'] : 'publish',
 			'post_title' => $page_data['title'],
 			'post_name' => $page_data['slug'],
 			'post_content' => '',
@@ -54,6 +60,12 @@ function alify_create_starter_pages() {
 	if ( $home_page instanceof WP_Post && 'publish' === $home_page->post_status && ! (int) get_option( 'page_on_front' ) ) {
 		update_option( 'show_on_front', 'page' );
 		update_option( 'page_on_front', $home_id );
+	}
+
+	$blog_id   = isset( $page_ids['blog'] ) ? $page_ids['blog'] : 0;
+	$blog_page = $blog_id ? get_post( $blog_id ) : null;
+	if ( $blog_page instanceof WP_Post && 'publish' === $blog_page->post_status && ! (int) get_option( 'page_for_posts' ) ) {
+		update_option( 'page_for_posts', $blog_id );
 	}
 
 	return true;
