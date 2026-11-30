@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ALIFY_VERSION', '1.6.0' );
+define( 'ALIFY_VERSION', '1.7.0' );
 define( 'ALIFY_DIR', get_template_directory() );
 define( 'ALIFY_URI', get_template_directory_uri() );
 
@@ -20,6 +20,7 @@ require_once ALIFY_DIR . '/inc/options-page.php';
 require_once ALIFY_DIR . '/inc/content-types.php';
 require_once ALIFY_DIR . '/inc/acf-content-types.php';
 require_once ALIFY_DIR . '/inc/acf-page-fields.php';
+require_once ALIFY_DIR . '/inc/acf-legacy-migration.php';
 require_once ALIFY_DIR . '/inc/contact-form.php';
 require_once ALIFY_DIR . '/inc/page-setup.php';
 require_once ALIFY_DIR . '/inc/demo-content.php';

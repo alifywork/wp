@@ -21,30 +21,12 @@ function alify_register_content_acf_fields() {
 	}
 
 	$groups = array(
-		'alify_service' => array(
-			'key' => 'group_alify_service',
-			'title' => __( 'ALIFY — Service details', 'alify' ),
-			'fields' => array(
-				alify_content_field( 'service_image', __( 'Cover image', 'alify' ), 'alify_service_image', 'image', array( 'return_format' => 'array', 'preview_size' => 'large' ) ),
-				alify_content_field( 'service_intro', __( 'Short introduction', 'alify' ), 'alify_service_intro', 'textarea', array( 'rows' => 3 ) ),
-				alify_content_field( 'service_body', __( 'Service details', 'alify' ), 'alify_service_body', 'wysiwyg', array( 'tabs' => 'all', 'toolbar' => 'basic', 'media_upload' => 1 ) ),
-				alify_content_field( 'service_highlights', __( 'What is included', 'alify' ), 'alify_service_highlights', 'repeater', array( 'layout' => 'table', 'button_label' => __( 'Add highlight', 'alify' ), 'sub_fields' => array(
-					alify_content_field( 'service_highlight_text', __( 'Highlight', 'alify' ), 'text', 'text' ),
-				) ) ),
-			),
-		),
 		'alify_work' => array(
 			'key' => 'group_alify_work',
-			'title' => __( 'ALIFY — Work details', 'alify' ),
+			'title' => __( 'ALIFY — Project URL routing', 'alify' ),
 			'fields' => array(
+				// Required to build the public /work/{category}/{project}/ URL.
 				alify_content_field( 'work_primary_category', __( 'Primary category — URL segment', 'alify' ), 'alify_work_primary_category', 'taxonomy', array( 'taxonomy' => 'alify_work_category', 'field_type' => 'select', 'return_format' => 'id', 'add_term' => 0, 'save_terms' => 0, 'load_terms' => 0, 'allow_null' => 0, 'required' => 1, 'instructions' => __( 'Select the main category used in this item’s URL.', 'alify' ) ) ),
-				alify_content_field( 'work_image', __( 'Project cover image', 'alify' ), 'alify_work_image', 'image', array( 'return_format' => 'array', 'preview_size' => 'large' ) ),
-				alify_content_field( 'work_intro', __( 'Project introduction', 'alify' ), 'alify_work_intro', 'textarea', array( 'rows' => 3 ) ),
-				alify_content_field( 'work_client', __( 'Client', 'alify' ), 'alify_work_client', 'text' ),
-				alify_content_field( 'work_year', __( 'Year', 'alify' ), 'alify_work_year', 'text' ),
-				alify_content_field( 'work_role', __( 'Our role', 'alify' ), 'alify_work_role', 'text' ),
-				alify_content_field( 'work_body', __( 'Project story', 'alify' ), 'alify_work_body', 'wysiwyg', array( 'tabs' => 'all', 'toolbar' => 'basic', 'media_upload' => 1 ) ),
-				alify_content_field( 'work_url', __( 'Live project URL', 'alify' ), 'alify_work_url', 'url' ),
 			),
 		),
 		'alify_industry' => array(

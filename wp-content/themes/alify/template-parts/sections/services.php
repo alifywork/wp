@@ -12,7 +12,7 @@ if ( ! is_array( $services ) || ! $services ) {
 	if ( $service_query->have_posts() ) {
 		while ( $service_query->have_posts() ) {
 			$service_query->the_post();
-			$services[] = array( 'number' => sprintf( '%02d', count( $services ) + 1 ), 'title' => get_the_title(), 'text' => alify_get_field( 'alify_service_intro', get_the_excerpt() ), 'url' => get_permalink() );
+			$service_hero = alify_get_field( 'inner_hero', array() ); $service_overview = alify_get_field( 'svc_overview', array() ); $services[] = array( 'number' => sprintf( '%02d', count( $services ) + 1 ), 'title' => get_the_title(), 'text' => $service_overview['lead'] ?? ( $service_hero['description'] ?? alify_get_field( 'alify_service_intro', get_the_excerpt() ) ), 'url' => get_permalink() );
 		}
 		wp_reset_postdata();
 	} else {
