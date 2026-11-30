@@ -338,3 +338,28 @@ body { background: #f7f8f5; }
   .home-testimonial-slide, .home-testimonial-slide:nth-child(4n + 2) { min-height: 290px; padding: 25px 22px; }
   .home-slider-controls { justify-content: center; }
 }
+
+/* Stronger first-fold contrast and remove the old lavender-only treatment. */
+.hero-section { background: #111a14; color: #f5f7f2; }
+.hero-section::before { opacity: .17; background-image: linear-gradient(to right, #61705c 1px, transparent 1px), linear-gradient(to bottom, #61705c 1px, transparent 1px); }
+.hero-copy .eyebrow { border-color: #53604f; background: #1a251c; color: #e6eddf; }
+.hero-copy h1 { color: #f7f8f5; }
+.hero-intro { color: #c3cbc0; }
+.hero-actions .button-primary { border-color: var(--flat-accent); background: var(--flat-accent); color: #172019; box-shadow: 4px 4px 0 #536d26; }
+.hero-actions .button-primary:hover { background: #d8fa88; }
+.hero-actions .button-outline { border-color: #647160; background: transparent; color: #f5f7f2; }
+.hero-proof { border-color: #354234; }
+.hero-proof p { color: #b8c2b4; }
+.hero-proof strong { color: #f5f7f2; }
+.hero-bottomline { border-color: #354234; color: #aab6a5; }
+.about-section { background: #f0f2ed; }
+.about-section .about-copy h2 { color: #172019; }
+.about-section .about-description { color: #5c675d; }
+.about-visual { border: 1px solid #c8d0c3; box-shadow: 8px 8px 0 #d6f77a; }
+.about-visual img { border-radius: 12px; }
+.hero-media-frame { border-radius: 18px; }
+.hero-media-frame--workspace { border-radius: 18px; }
+@media (max-width: 767.98px) {
+  .hero-section { padding-bottom: 28px; }
+  .hero-media-frame { box-shadow: 7px 7px 0 #d5ed9a; }
+}
