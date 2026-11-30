@@ -37,6 +37,7 @@ function alify_register_content_acf_fields() {
 			'key' => 'group_alify_work',
 			'title' => __( 'ALIFY — Work details', 'alify' ),
 			'fields' => array(
+				alify_content_field( 'work_primary_category', __( 'Primary category — URL segment', 'alify' ), 'alify_work_primary_category', 'taxonomy', array( 'taxonomy' => 'alify_work_category', 'field_type' => 'select', 'return_format' => 'id', 'add_term' => 0, 'save_terms' => 0, 'load_terms' => 0, 'allow_null' => 0, 'required' => 1, 'instructions' => __( 'Select the main category used in this item’s URL.', 'alify' ) ) ),
 				alify_content_field( 'work_image', __( 'Project cover image', 'alify' ), 'alify_work_image', 'image', array( 'return_format' => 'array', 'preview_size' => 'large' ) ),
 				alify_content_field( 'work_intro', __( 'Project introduction', 'alify' ), 'alify_work_intro', 'textarea', array( 'rows' => 3 ) ),
 				alify_content_field( 'work_client', __( 'Client', 'alify' ), 'alify_work_client', 'text' ),
@@ -50,6 +51,7 @@ function alify_register_content_acf_fields() {
 			'key' => 'group_alify_industry',
 			'title' => __( 'ALIFY — Industry details', 'alify' ),
 			'fields' => array(
+				alify_content_field( 'industry_primary_category', __( 'Primary industry type — URL segment', 'alify' ), 'alify_industry_primary_category', 'taxonomy', array( 'taxonomy' => 'alify_industry_category', 'field_type' => 'select', 'return_format' => 'id', 'add_term' => 0, 'save_terms' => 0, 'load_terms' => 0, 'allow_null' => 0, 'required' => 1, 'instructions' => __( 'Select the main industry type used in this item’s URL.', 'alify' ) ) ),
 				alify_content_field( 'industry_image', __( 'Cover image', 'alify' ), 'alify_industry_image', 'image', array( 'return_format' => 'array', 'preview_size' => 'large' ) ),
 				alify_content_field( 'industry_intro', __( 'Introduction', 'alify' ), 'alify_industry_intro', 'textarea', array( 'rows' => 3 ) ),
 				alify_content_field( 'industry_body', __( 'Industry overview', 'alify' ), 'alify_industry_body', 'wysiwyg', array( 'tabs' => 'all', 'toolbar' => 'basic', 'media_upload' => 1 ) ),
@@ -62,6 +64,7 @@ function alify_register_content_acf_fields() {
 			'key' => 'group_alify_case_study',
 			'title' => __( 'ALIFY — Case study details', 'alify' ),
 			'fields' => array(
+				alify_content_field( 'case_primary_category', __( 'Primary category — URL segment', 'alify' ), 'alify_case_study_primary_category', 'taxonomy', array( 'taxonomy' => 'alify_case_study_category', 'field_type' => 'select', 'return_format' => 'id', 'add_term' => 0, 'save_terms' => 0, 'load_terms' => 0, 'allow_null' => 0, 'required' => 1, 'instructions' => __( 'Select the main category used in this item’s URL.', 'alify' ) ) ),
 				alify_content_field( 'case_image', __( 'Case study cover image', 'alify' ), 'alify_case_image', 'image', array( 'return_format' => 'array', 'preview_size' => 'large' ) ),
 				alify_content_field( 'case_intro', __( 'Case study introduction', 'alify' ), 'alify_case_intro', 'textarea', array( 'rows' => 3 ) ),
 				alify_content_field( 'case_client', __( 'Client', 'alify' ), 'alify_case_client', 'text' ),

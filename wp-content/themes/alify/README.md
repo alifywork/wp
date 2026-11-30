@@ -19,14 +19,14 @@ Create these WordPress Pages with the exact slugs below. The theme's `page-{slug
 | WordPress Page | Page URL | ACF collection shown | Single entry URL | Taxonomy URL base |
 | --- | --- | --- | --- | --- |
 | Services | `/services/` | Service CPT | `/services/{service}/` | — |
-| Work | `/work/` | Work CPT | `/work/{work}/` | `/work-category/{term}/`, `/work-tag/{term}/` |
-| Industries | `/industries/` | Industry CPT | `/industries/{industry}/` | `/industry-type/{term}/` |
-| Case Studies | `/case-studies/` | Case Study CPT | `/case-studies/{case-study}/` | `/case-study-category/{term}/` |
+| Work | `/work/` | Work CPT | `/work/{primary-category}/{work}/` | `/work-category/{term}/`, `/work-tag/{term}/` |
+| Industries | `/industries/` | Industry CPT | `/industries/{primary-type}/{industry}/` | `/industry-type/{term}/` |
+| Case Studies | `/case-studies/` | Case Study CPT | `/case-studies/{primary-category}/{case-study}/` | `/case-study-category/{term}/` |
 | Testimonials | `/testimonials/` | Testimonial CPT | **No single URL** | — |
 | FAQs | `/faqs/` | FAQ CPT | **No single URL** | — |
 | Pricing | `/pricing/` | Pricing CPT | **No single URL** | — |
 
-The first four CPTs have `has_archive` disabled: the static Page owns the root, while CPT singles use the same base plus an item slug. Taxonomies use their own distinct roots. Testimonials, FAQs, and Pricing have rewrite rules, public single queries, and archive routes disabled; their entries appear only on their corresponding collection page. After deploying or changing these routes, save **Settings → Permalinks** once if WordPress has stale rewrite rules.
+All four public single CPTs have `has_archive` disabled so the static Page owns the collection root. Work, Industry, and Case Study entries include their ACF Pro **Primary category/type — URL segment** in the permalink; choosing it also associates that term with the entry. Taxonomies keep their own distinct archive roots. Testimonials, FAQs, and Pricing have rewrite rules, public single queries, and archive routes disabled; their entries appear only on their corresponding collection page. After deploying or changing these routes, save **Settings → Permalinks** once if WordPress has stale rewrite rules.
 
 ## Homepage fields
 The **ALIFY — Home page** group is registered in `inc/acf-fields.php` and only appears on the page selected as the static front page.
