@@ -1,0 +1,17 @@
+<?php
+/**
+ * ALIFY theme bootstrap.
+ *
+ * @package ALIFY
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'ALIFY_VERSION', '1.0.0' );
+define( 'ALIFY_DIR', get_template_directory() );
+define( 'ALIFY_URI', get_template_directory_uri() );
+
+require_once ALIFY_DIR . '/inc/theme-setup.php';
+require_once ALIFY_DIR . '/inc/assets.php';
+require_once ALIFY_DIR . '/inc/template-functions.php';
+require_once ALIFY_DIR . '/inc/acf-fields.php';
