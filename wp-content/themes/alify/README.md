@@ -7,14 +7,15 @@
 ## Setup
 1. Upload/clone this `alify` directory to `wp-content/themes/alify`.
 2. Activate ACF Pro, then activate ALIFY.
-3. Create a Home page; choose **Settings → Reading → A static page → Home**. ACF home fields appear on the Home page edit screen.
-4. Add and assign a navigation menu at **Appearance → Menus → Primary navigation**. Add a footer menu if needed.
-5. Optionally add a brand logo at **Appearance → Customize → Site Identity**.
+3. Activate ALIFY. On first activation (or the next admin visit), it creates the Home and collection Pages once; Home is selected as the static front page only if no front page is already configured. Existing Pages with matching slugs are reused and never overwritten.
+4. Review the generated Pages and their ACF fields under **Pages**.
+5. Add and assign a navigation menu at **Appearance → Menus → Primary navigation**. Add a footer menu if needed.
+6. Optionally add a custom logo at **Appearance → Customize → Site Identity**; the supplied ALIFY logos are used by default.
 
 The theme disables Gutenberg/block editor and removes the normal page/post content editor. Create page content using ACF Pro fields rather than a builder. The page editor is intentionally not replaced by another plugin.
 
 ## Collection pages and clean URL map
-Create these WordPress Pages with the exact slugs below. The theme's `page-{slug}.php` templates are selected automatically; the page itself owns the root URL. Do not create child Pages beneath these collection pages.
+The theme creates these WordPress Pages on first activation (or on the next admin visit); existing Pages with the same slugs are reused. The matching `page-{slug}.php` templates load automatically, and each Page owns its root URL. The setup is idempotent and does not overwrite existing Page content. Do not create child Pages beneath these collection pages.
 
 | WordPress Page | Page URL | ACF collection shown | Single entry URL | Taxonomy URL base |
 | --- | --- | --- | --- | --- |

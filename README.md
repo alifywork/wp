@@ -14,8 +14,8 @@ An original, mobile-first WordPress theme for ALIFY — a modern digital studio.
 1. Copy `wp-content/themes/alify` into a WordPress installation's `wp-content/themes/` directory.
 2. Install and activate **ACF Pro** (the only required plugin).
 3. Activate **ALIFY** under Appearance → Themes.
-4. Create a page called Home, choose it as the static homepage in Settings → Reading, then edit its ALIFY — Home page ACF fields.
-5. Create collection pages with the slugs `services`, `work`, `industries`, `case-studies`, `testimonials`, `faqs`, and `pricing`; matching templates load automatically. Save **Settings → Permalinks** once after deployment.
+4. Activate ALIFY. It automatically creates the Home and collection Pages; Home becomes the static homepage if no front page is already configured. Existing matching Pages are reused without overwriting their content.
+5. Review the generated Pages and ACF fields. Save **Settings → Permalinks** once after deployment.
 6. Assign a menu to the Primary navigation location under Appearance → Menus. Add a custom logo if desired.
 
 The theme disables the block editor and removes the standard page/post content editor, as page content is managed through ACF Pro fields. ACF field groups are registered in `inc/acf-fields.php`; the homepage layout and sections are each in their own template part.
