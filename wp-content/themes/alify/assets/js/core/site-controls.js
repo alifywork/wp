@@ -112,7 +112,7 @@
     }
     if (event.key !== 'Tab') return;
     var focusables = Array.prototype.slice.call(activePanel.querySelectorAll(focusableSelector)).filter(function (item) {
-      return !item.hidden && item.getAttribute('aria-hidden') !== 'true';
+      return !item.hidden && item.getAttribute('aria-hidden') !== 'true' && item.getClientRects().length > 0;
     });
     if (!focusables.length) return;
     var first = focusables[0];
