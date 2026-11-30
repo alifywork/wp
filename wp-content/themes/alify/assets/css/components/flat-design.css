@@ -297,7 +297,7 @@ body { background: #f7f8f5; }
 .home-work-image > .home-art-placeholder::after { border-radius: 0 0 10px 10px; }
 .home-work-track, .home-industry-track, .testimonial-track { display: grid; grid-auto-flow: column; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .home-work-track::-webkit-scrollbar, .home-industry-track::-webkit-scrollbar, .testimonial-track::-webkit-scrollbar { display: none; }
-.home-work-track { grid-auto-columns: minmax(270px, 34%); gap: 18px; padding: 6px 5px 15px; scroll-padding-inline: 5px; }
+.home-work-track { width: 100%; min-width: 0; grid-auto-columns: minmax(270px, 40%); gap: 18px; padding: 6px 5px 15px; scroll-padding-inline: 5px; }
 .home-work-card, .industry-card, .home-testimonial-slide { scroll-snap-align: start; }
 .home-work-card, .home-work-card:first-child, .home-work-card:last-child { padding: 0 4px 5px; border: 0; }
 .home-work-card:hover .home-work-image { box-shadow: 0 12px 30px rgba(24,35,27,.12); }

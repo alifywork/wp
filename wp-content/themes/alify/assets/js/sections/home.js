@@ -18,6 +18,7 @@
     var next = controls && controls.querySelector('[data-slider-next]');
     var pagination = controls && controls.querySelector('[data-slider-dots]');
     if (!slides.length || !controls) return;
+    controls.hidden = false;
 
     track.setAttribute('aria-roledescription', 'carousel');
     var dots = slides.map(function (slide, index) {
@@ -59,11 +60,10 @@
       });
       if (previous) previous.disabled = track.scrollLeft <= 2;
       if (next) next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-      controls.hidden = track.scrollWidth <= track.clientWidth + 2;
     }
 
-    if (previous) previous.addEventListener('click', function () { goTo(slides.findIndex(function (slide) { return slide.getBoundingClientRect().left >= track.getBoundingClientRect().left + 2; }) - 1); });
-    if (next) next.addEventListener('click', function () { goTo(slides.findIndex(function (slide) { return slide.getBoundingClientRect().left > track.getBoundingClientRect().left + 2; })); });
+    if (previous) previous.addEventListener('click', function () { goTo(currentIndex() - 1); });
+    if (next) next.addEventListener('click', function () { goTo(currentIndex() + 1); });
     track.addEventListener('scroll', update, { passive: true });
     track.addEventListener('keydown', function (event) {
       if (event.key === 'ArrowRight') { event.preventDefault(); goTo(currentIndex() + 1); }
@@ -79,7 +79,12 @@
       return best;
     }
     window.addEventListener('resize', update, { passive: true });
-    update();
+    window.addEventListener('load', update, { once: true });
+    if ('ResizeObserver' in window) {
+      var sliderObserver = new ResizeObserver(update);
+      sliderObserver.observe(track);
+    }
+    requestAnimationFrame(update);
   }
 
   ['work', 'industries', 'testimonials'].forEach(setupSlider);
