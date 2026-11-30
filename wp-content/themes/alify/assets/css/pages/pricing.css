@@ -64,17 +64,11 @@
   list-style: none;
 }
 .pricing-features li {
-  position: relative;
-  padding-left: 23px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
   color: #5f5b70;
   font-size: .8rem;
-}
-.pricing-features li::before {
-  position: absolute;
-  left: 0;
-  color: var(--color-primary);
-  content: '✓';
-  font-weight: 700;
 }
 .pricing-button {
   justify-content: space-between;

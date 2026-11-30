@@ -45,5 +45,5 @@ Templates supply polished starter copy if a field is empty. To keep the design e
 - Brand colors are CSS custom properties in `assets/css/base.css`: `--color-primary` (#7D39EB), `--color-accent` (#C6FF33), `--color-navy` (#0F3473), `--color-black` (#000000), and `--color-white` (#FFFFFF). Font family tokens (`--font-manrope`, `--font-montserrat`, `--font-poppins`) are defined there too.
 - CSS is separated into `components/`, `sections/` (one file per homepage section), and `pages/`. JavaScript is split into `core/`, `sections/`, and page-specific files; scripts load only where needed.
 
-## Local libraries and typography
-Bootstrap CSS/JS, GSAP core, and Manrope / Montserrat / Poppins in WOFF and WOFF2 formats are in `assets/vendor/`. No CDN calls are made. Vendor versions and license pointers are documented in `assets/vendor/README.txt`; retain their license notices when redistributing.
+## Local libraries, icons, and typography
+Bootstrap CSS/JS, GSAP core, the Phosphor Regular icon font, and Manrope / Montserrat / Poppins in WOFF and WOFF2 formats are in `assets/vendor/`. Phosphor is used for interface arrows, disclosure controls, quote/check marks, and action icons; the icon font and stylesheet are served locally. No CDN calls are made. Vendor versions and license pointers are documented in `assets/vendor/README.txt`; retain their license notices when redistributing.

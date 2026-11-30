@@ -15,7 +15,7 @@ $about = alify_get_field( 'alify_about_text', '<p>We believe the best work comes
 			<p class="eyebrow"><span class="eyebrow-mark"></span><?php echo esc_html( alify_get_field( 'alify_about_kicker', __( 'A little different, by design', 'alify' ) ) ); ?></p>
 			<h2><?php echo nl2br( esc_html( alify_get_field( 'alify_about_title', __( 'Good work starts with a good question.', 'alify' ) ) ) ); ?></h2>
 			<div class="about-description"><?php echo wp_kses_post( $about ); ?></div>
-			<a class="text-link" href="#contact"><?php esc_html_e( 'Come say hello', 'alify' ); ?><span aria-hidden="true">↗</span></a>
+			<a class="text-link" href="#contact"><?php esc_html_e( 'Come say hello', 'alify' ); ?><?php echo alify_icon( 'arrow-up-right' ); ?></a>
 		</div>
 	</div></div>
 </section>

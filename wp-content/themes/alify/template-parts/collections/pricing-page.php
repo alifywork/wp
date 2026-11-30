@@ -13,8 +13,8 @@ $query = new WP_Query( array(
 				<?php if ( $featured ) : ?><p class="pricing-featured-label"><?php esc_html_e( 'Most popular', 'alify' ); ?></p><?php endif; ?>
 				<h2><?php the_title(); ?></h2><p class="pricing-description"><?php echo esc_html( alify_get_field( 'alify_pricing_description', '' ) ); ?></p>
 				<p class="pricing-amount"><?php echo esc_html( alify_get_field( 'alify_pricing_amount', __( 'Let’s talk', 'alify' ) ) ); ?><?php $period = alify_get_field( 'alify_pricing_period' ); if ( $period ) : ?><span><?php echo esc_html( $period ); ?></span><?php endif; ?></p>
-				<?php if ( $features ) : ?><ul class="pricing-features"><?php foreach ( $features as $feature ) : ?><li><?php echo esc_html( $feature['text'] ?? '' ); ?></li><?php endforeach; ?></ul><?php endif; ?>
-				<a class="button <?php echo $featured ? 'button-primary' : 'button-dark'; ?> pricing-button" href="<?php echo esc_url( $button_url ); ?>"><?php echo esc_html( alify_get_field( 'alify_pricing_button_label', __( 'Get started', 'alify' ) ) ); ?><span aria-hidden="true">↗</span></a>
+				<?php if ( $features ) : ?><ul class="pricing-features"><?php foreach ( $features as $feature ) : ?><li><?php echo alify_icon( 'check' ); ?><span><?php echo esc_html( $feature['text'] ?? '' ); ?></span></li><?php endforeach; ?></ul><?php endif; ?>
+				<a class="button <?php echo $featured ? 'button-primary' : 'button-dark'; ?> pricing-button" href="<?php echo esc_url( $button_url ); ?>"><?php echo esc_html( alify_get_field( 'alify_pricing_button_label', __( 'Get started', 'alify' ) ) ); ?><?php echo alify_icon( 'arrow-up-right' ); ?></a>
 			</article></div>
 		<?php endwhile; ?>
 	</div><?php else : ?><p class="empty-state"><?php esc_html_e( 'Pricing options will appear here soon.', 'alify' ); ?></p><?php endif; wp_reset_postdata(); ?>

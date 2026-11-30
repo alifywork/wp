@@ -15,7 +15,7 @@ $services = alify_get_field( 'alify_services', $defaults );
 		</div>
 		<div class="row g-3 service-grid">
 			<?php foreach ( $services as $index => $service ) : ?><div class="col-md-6 col-lg-4" data-reveal><article class="service-card">
-				<div class="service-card-top"><span class="service-number"><?php echo esc_html( $service['number'] ?? sprintf( '%02d', $index + 1 ) ); ?></span><span class="service-arrow" aria-hidden="true">↗</span></div>
+				<div class="service-card-top"><span class="service-number"><?php echo esc_html( $service['number'] ?? sprintf( '%02d', $index + 1 ) ); ?></span><span class="service-arrow"><?php echo alify_icon( 'arrow-up-right' ); ?></span></div>
 				<h3><?php echo esc_html( $service['title'] ?? '' ); ?></h3><p><?php echo esc_html( $service['text'] ?? '' ); ?></p>
 				<div class="service-line" aria-hidden="true"></div>
 			</article></div><?php endforeach; ?>

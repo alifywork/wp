@@ -1,0 +1,28 @@
+.ph {
+  display: inline-block;
+  vertical-align: -.12em;
+  line-height: 1;
+}
+.button .ph {
+  font-size: 1.12em;
+}
+.text-link .ph,
+.card-link .ph {
+  font-size: 1.05em;
+}
+.service-arrow .ph {
+  font-size: 1.08rem;
+}
+.note-spark .ph {
+  font-size: 1.2rem;
+}
+.testimonial-quote-mark .ph {
+  font-size: 2.5rem;
+}
+.faq-toggle .ph {
+  font-size: 1rem;
+}
+.pricing-features .ph {
+  flex: 0 0 auto;
+  color: var(--color-primary);
+}

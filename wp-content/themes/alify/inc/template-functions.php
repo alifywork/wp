@@ -13,6 +13,15 @@ function alify_get_field( $name, $fallback = '' ) {
 	return $fallback;
 }
 
+function alify_icon( $name, $extra_class = '' ) {
+	$name = sanitize_html_class( $name );
+	$extra_class = sanitize_html_class( $extra_class );
+	if ( ! $name ) {
+		return '';
+	}
+	return sprintf( '<i class="ph ph-%1$s%2$s" aria-hidden="true"></i>', esc_attr( $name ), $extra_class ? ' ' . esc_attr( $extra_class ) : '' );
+}
+
 function alify_get_home_field( $name, $fallback = '' ) {
 	$front_page_id = (int) get_option( 'page_on_front' );
 	if ( $front_page_id && function_exists( 'get_field' ) ) {

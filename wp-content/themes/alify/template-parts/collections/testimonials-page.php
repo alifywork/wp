@@ -10,7 +10,7 @@ $query = new WP_Query( array(
 	<?php if ( $query->have_posts() ) : ?><div class="row g-4 testimonial-grid">
 		<?php while ( $query->have_posts() ) : $query->the_post(); $portrait = alify_image_url( alify_get_field( 'alify_testimonial_portrait' ), 'thumbnail' ); ?>
 			<div class="col-md-6 col-lg-4"><article class="testimonial-card">
-				<span class="testimonial-quote-mark" aria-hidden="true">“</span>
+				<span class="testimonial-quote-mark"><?php echo alify_icon( 'quotes' ); ?></span>
 				<blockquote><?php echo esc_html( alify_get_field( 'alify_testimonial_quote', '' ) ); ?></blockquote>
 				<div class="testimonial-author"><?php if ( $portrait ) : ?><img src="<?php echo esc_url( $portrait ); ?>" alt="" loading="lazy"><?php else : ?><span class="testimonial-avatar" aria-hidden="true"><?php $author_initial = 'A'; preg_match( '/^./us', get_the_title(), $initial_match ); if ( ! empty( $initial_match[0] ) ) $author_initial = $initial_match[0]; echo esc_html( strtoupper( $author_initial ) ); ?></span><?php endif; ?><div><strong><?php the_title(); ?></strong><span><?php echo esc_html( trim( alify_get_field( 'alify_testimonial_role', '' ) . ( alify_get_field( 'alify_testimonial_company' ) ? ' · ' . alify_get_field( 'alify_testimonial_company' ) : '' ) ) ); ?></span></div></div>
 			</article></div>

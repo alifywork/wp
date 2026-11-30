@@ -9,7 +9,7 @@
 				<div class="entry-content"><?php echo wp_kses_post( alify_get_field( 'alify_service_body', '' ) ); ?></div>
 				<?php if ( $highlights ) : ?><aside class="single-highlights"><p class="eyebrow"><?php esc_html_e( 'What’s included', 'alify' ); ?></p><ul><?php foreach ( $highlights as $highlight ) : ?><li><?php echo esc_html( $highlight['text'] ?? '' ); ?></li><?php endforeach; ?></ul></aside><?php endif; ?>
 			</div>
-			<div class="single-cta"><h2><?php esc_html_e( 'Ready to make a move?', 'alify' ); ?></h2><a class="button button-primary" href="<?php echo esc_url( home_url( '/#contact' ) ); ?>"><?php esc_html_e( 'Let’s talk', 'alify' ); ?><span aria-hidden="true">↗</span></a></div>
+			<div class="single-cta"><h2><?php esc_html_e( 'Ready to make a move?', 'alify' ); ?></h2><a class="button button-primary" href="<?php echo esc_url( home_url( '/#contact' ) ); ?>"><?php esc_html_e( 'Let’s talk', 'alify' ); ?><?php echo alify_icon( 'arrow-up-right' ); ?></a></div>
 		</article>
 	<?php endwhile; ?>
 </main>

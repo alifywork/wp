@@ -33,10 +33,10 @@ $query = new WP_Query( array(
 	<?php if ( $query->have_posts() ) : ?><div class="row g-4 collection-grid">
 		<?php while ( $query->have_posts() ) : $query->the_post(); $image = alify_image_url( alify_get_field( $config['image'] ) ); ?>
 			<article <?php post_class( 'col-md-6 col-lg-4' ); ?>><a class="collection-card" href="<?php the_permalink(); ?>">
-				<div class="collection-card-image"><?php if ( $image ) : ?><img src="<?php echo esc_url( $image ); ?>" alt="" loading="lazy"><?php else : ?><span class="collection-card-placeholder" aria-hidden="true">ALIFY<span>↗</span></span><?php endif; ?></div>
+				<div class="collection-card-image"><?php if ( $image ) : ?><img src="<?php echo esc_url( $image ); ?>" alt="" loading="lazy"><?php else : ?><span class="collection-card-placeholder" aria-hidden="true">ALIFY<span><?php echo alify_icon( 'arrow-up-right' ); ?></span></span><?php endif; ?></div>
 				<?php if ( $config['taxonomy'] ) : $post_terms = get_the_terms( get_the_ID(), $config['taxonomy'] ); if ( $post_terms && ! is_wp_error( $post_terms ) ) : ?><p class="card-kicker"><?php echo esc_html( implode( ' · ', wp_list_pluck( $post_terms, 'name' ) ) ); ?></p><?php endif; endif; ?>
 				<h2><?php the_title(); ?></h2><p class="card-description"><?php echo esc_html( alify_get_field( $config['intro'], '' ) ); ?></p>
-				<span class="card-link"><?php esc_html_e( 'Explore', 'alify' ); ?> <span aria-hidden="true">↗</span></span>
+				<span class="card-link"><?php esc_html_e( 'Explore', 'alify' ); ?> <?php echo alify_icon( 'arrow-up-right' ); ?></span>
 			</a></article>
 		<?php endwhile; ?>
 	</div><?php if ( $query->max_num_pages > 1 ) : ?><nav class="pagination" aria-label="<?php esc_attr_e( 'Collection pages', 'alify' ); ?>"><?php echo wp_kses_post( paginate_links( array( 'total' => $query->max_num_pages, 'current' => max( 1, get_query_var( 'paged' ) ), 'prev_text' => __( 'Previous', 'alify' ), 'next_text' => __( 'Next', 'alify' ) ) ) ); ?></nav><?php endif; else : ?><p class="empty-state"><?php esc_html_e( 'More details are coming soon. Please check back shortly.', 'alify' ); ?></p><?php endif; wp_reset_postdata(); ?>

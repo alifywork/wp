@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
 			</button>
 			<div class="collapse navbar-collapse" id="alify-navigation">
 				<?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_class' => 'navbar-nav ms-lg-auto align-items-lg-center gap-lg-4', 'fallback_cb' => 'alify_nav_fallback', 'depth' => 1 ) ); ?>
-				<a class="button button-dark nav-cta" href="<?php echo esc_url( home_url( '/#contact' ) ); ?>"><?php esc_html_e( 'Let’s talk', 'alify' ); ?><span aria-hidden="true">↗</span></a>
+				<a class="button button-dark nav-cta" href="<?php echo esc_url( home_url( '/#contact' ) ); ?>"><?php esc_html_e( 'Let’s talk', 'alify' ); ?><?php echo alify_icon( 'arrow-up-right' ); ?></a>
 			</div>
 		</div>
 	</nav>
