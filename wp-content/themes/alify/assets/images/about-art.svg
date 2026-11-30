@@ -1,1 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 560" fill="none"><rect width="650" height="560" rx="18" fill="#E8E9FF"/><path d="M0 354c76-37 153-73 239-52 92 22 128 104 231 89 71-10 126-55 180-76v245H0V354Z" fill="#D0D3FF"/><rect x="115" y="105" width="384" height="285" rx="12" fill="#fff"/><rect x="143" y="135" width="140" height="11" rx="5.5" fill="#000000"/><rect x="143" y="165" width="325" height="1" fill="#E5E3EF"/><rect x="143" y="193" width="152" height="166" rx="8" fill="#7D39EB"/><path d="M173 319c25-59 39-35 60-91 18 36 35 43 55 2v109H173v-20Z" fill="#C6FF33"/><rect x="316" y="194" width="152" height="16" rx="8" fill="#E7E5F2"/><rect x="316" y="224" width="134" height="9" rx="4.5" fill="#D4D1E2"/><rect x="316" y="244" width="143" height="9" rx="4.5" fill="#D4D1E2"/><rect x="316" y="285" width="69" height="74" rx="8" fill="#C6FF33"/><rect x="399" y="285" width="69" height="74" rx="8" fill="#C6FF33"/><path d="M64 437h522" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="526" cy="122" r="39" fill="#C6FF33"/><path d="M514 122h24m-12-12v24" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 560" fill="none">
+  <rect width="650" height="560" fill="#E9EFE2"/>
+  <rect x="38" y="36" width="574" height="488" fill="#FFFFFF" stroke="#172019" stroke-width="2"/>
+  <rect x="38" y="36" width="574" height="54" fill="#172019"/>
+  <rect x="57" y="56" width="14" height="14" fill="#D6F77A"/>
+  <text x="85" y="68" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">ALIFY / PRINCIPLES</text>
+  <rect x="519" y="54" width="91" height="20" fill="#32452C"/>
+  <text x="533" y="68" fill="#D6F77A" font-family="Arial,sans-serif" font-size="9" font-weight="700">HOW WE WORK</text>
+  <text x="74" y="133" fill="#6B7669" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">GOOD WORK IS A TEAM SPORT</text>
+  <text x="74" y="173" fill="#172019" font-family="Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="-1">Make the complex</text>
+  <text x="74" y="205" fill="#172019" font-family="Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="-1">feel clear.</text>
+  <text x="74" y="237" fill="#687266" font-family="Arial,sans-serif" font-size="12">Thoughtful strategy. Useful design.</text>
+  <text x="74" y="255" fill="#687266" font-family="Arial,sans-serif" font-size="12">Good people, working together.</text>
+  <rect x="74" y="285" width="170" height="118" fill="#EAF2DC" stroke="#CCD8BE" stroke-width="2"/>
+  <rect x="92" y="303" width="28" height="28" fill="#172019"/><text x="100" y="322" fill="#D6F77A" font-family="Arial,sans-serif" font-size="13" font-weight="700">01</text>
+  <text x="92" y="355" fill="#172019" font-family="Arial,sans-serif" font-size="13" font-weight="700">Start with clarity</text>
+  <text x="92" y="378" fill="#687266" font-family="Arial,sans-serif" font-size="10">Find the signal.</text>
+  <rect x="258" y="285" width="170" height="118" fill="#F6F7F4" stroke="#D4DBD0" stroke-width="2"/>
+  <rect x="276" y="303" width="28" height="28" fill="#172019"/><text x="284" y="322" fill="#D6F77A" font-family="Arial,sans-serif" font-size="13" font-weight="700">02</text>
+  <text x="276" y="355" fill="#172019" font-family="Arial,sans-serif" font-size="13" font-weight="700">Make with purpose</text>
+  <text x="276" y="378" fill="#687266" font-family="Arial,sans-serif" font-size="10">Every detail has a job.</text>
+  <rect x="442" y="285" width="132" height="118" fill="#172019"/>
+  <rect x="460" y="303" width="28" height="28" fill="#D6F77A"/><text x="468" y="322" fill="#172019" font-family="Arial,sans-serif" font-size="13" font-weight="700">03</text>
+  <text x="460" y="355" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="12" font-weight="700">Move forward</text>
+  <text x="460" y="378" fill="#D5DED1" font-family="Arial,sans-serif" font-size="10">Keep the momentum.</text>
+  <path d="M74 441H574" stroke="#D4DBD0" stroke-width="2"/>
+  <rect x="74" y="462" width="9" height="9" fill="#82AD22"/>
+  <text x="93" y="471" fill="#34402F" font-family="Arial,sans-serif" font-size="11" font-weight="700">Strategy</text>
+  <path d="M167 467H221" stroke="#ABB5A7" stroke-width="2"/>
+  <rect x="238" y="462" width="9" height="9" fill="#82AD22"/>
+  <text x="257" y="471" fill="#34402F" font-family="Arial,sans-serif" font-size="11" font-weight="700">Design</text>
+  <path d="M317 467H371" stroke="#ABB5A7" stroke-width="2"/>
+  <rect x="388" y="462" width="9" height="9" fill="#82AD22"/>
+  <text x="407" y="471" fill="#34402F" font-family="Arial,sans-serif" font-size="11" font-weight="700">Digital</text>
+</svg>

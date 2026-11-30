@@ -23,7 +23,7 @@ $image_alt  = is_array( $hero_image ) && ! empty( $hero_image['alt'] ) ? $hero_i
 				<div class="hero-proof"><div class="proof-avatars" aria-hidden="true"><span>A</span><span>W</span><span><?php echo alify_icon( 'plus' ); ?></span></div><p><strong><?php esc_html_e( 'Small team. Big energy.', 'alify' ); ?></strong><br><?php esc_html_e( 'Good people, doing thoughtful work.', 'alify' ); ?></p></div>
 			</div>
 			<div class="col hero-art-column"><div class="hero-art" aria-label="<?php esc_attr_e( 'ALIFY brand film', 'alify' ); ?>">
-				<div class="hero-media-frame">
+				<div class="hero-media-frame<?php echo ( ! $hero_video && ! $image ) ? ' hero-media-frame--workspace' : ''; ?>">
 					<?php if ( $hero_video ) : ?><video class="hero-video" autoplay muted loop playsinline preload="metadata"<?php if ( $image ) : ?> poster="<?php echo esc_url( $image ); ?>"<?php endif; ?> aria-hidden="true"><source src="<?php echo esc_url( $hero_video ); ?>"></video><?php elseif ( $image ) : ?><img class="hero-custom-image" src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( $image_alt ); ?>" fetchpriority="high"><?php else : ?><img class="hero-artwork" src="<?php echo esc_url( ALIFY_URI . '/assets/images/hero-art.svg' ); ?>" alt="" fetchpriority="high"><?php endif; ?>
 					<div class="hero-media-stamp"><span>ALIFY</span><small><?php esc_html_e( 'Strategy · Identity · Digital', 'alify' ); ?></small></div>
 				</div>
