@@ -9,10 +9,13 @@
 2. Activate ACF Pro, then activate ALIFY.
 3. Activate ALIFY. On first activation (or the next admin visit), it creates Home, collection, About, Contact, Our Process, Blog, Privacy Policy, and Terms & Conditions Pages once; the two legal Pages start as drafts for review. Home is selected as the static front page only if no front page is already configured, and Blog becomes the posts page only if none is already selected. Existing Pages with matching slugs are reused and never overwritten.
 4. Review the generated Pages and their ACF fields under **Pages**.
-5. Add and assign a navigation menu at **Appearance → Menus → Primary navigation**. Add a footer menu if needed.
+5. Assign a nested menu to **Primary navigation** to populate the Services and Industries dropdowns. Optional footer menus can be assigned to **Footer — Explore**, **Footer — Discover**, and **Footer — Legal**; useful published-page links are provided automatically when those menu locations are empty.
 6. Optionally add a custom logo at **Appearance → Customize → Site Identity**; the supplied ALIFY logos are used by default.
 
 The theme disables Gutenberg/block editor and removes the normal page/post content editor. Create page content using ACF Pro fields rather than a builder. The page editor is intentionally not replaced by another plugin.
+
+## Shared header and footer
+The shared header uses the site logo, nested Services and Industries dropdowns, an About ALIFY drawer, and a “Let’s get started” Contact link. On small screens the navigation opens as a push-style off-canvas menu. The global footer includes a CTA with an optional video uploaded in the Home page ACF group (MP4/WebM); an animated branded gradient is the fallback when no video is set. Footer Explore, Discover, and Legal menus have default links, and floating top/bottom controls appear across the site. Legal links are listed automatically after those draft Pages are published.
 
 ## Collection pages and clean URL map
 The theme creates these WordPress Pages on first activation (or on the next admin visit); existing Pages with the same slugs are reused. The matching `page-{slug}.php` templates load automatically, and each Page owns its root URL. The setup is idempotent and does not overwrite existing Page content. Do not create child Pages beneath these collection pages.
@@ -41,6 +44,7 @@ The **ALIFY — Home page** group is registered in `inc/acf-fields.php` and only
 - **Services:** section title/intro and repeatable service cards (number, title, description)
 - **About:** kicker, heading, WYSIWYG text, optional image
 - **Contact CTA:** heading, intro, email address (opens the visitor's email client)
+- **Global footer CTA:** heading, copy, contact link, optional locally uploaded MP4/WebM video; a branded animated gradient is used until a video is selected.
 - **Other pages:** eyebrow, intro, and body are managed through the ALIFY — Page content fields
 - **Posts:** introduction and article body are managed through ALIFY — Article content; archive cards use the ACF intro/body as excerpts
 

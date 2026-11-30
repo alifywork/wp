@@ -17,10 +17,12 @@ function alify_enqueue_assets() {
 	wp_enqueue_style( 'alify-buttons', $css . '/components/buttons.css', array( 'alify-header' ), $ver );
 	wp_enqueue_style( 'alify-footer', $css . '/components/footer.css', array( 'alify-buttons' ), $ver );
 	wp_enqueue_style( 'alify-content', $css . '/pages/content.css', array( 'alify-footer' ), $ver );
+	wp_enqueue_style( 'alify-site-controls', $css . '/components/site-controls.css', array( 'alify-content' ), $ver );
 
 	wp_enqueue_script( 'alify-bootstrap', $uri . '/vendor/bootstrap/bootstrap.bundle.min.js', array(), '5.3.9', true );
 	wp_enqueue_script( 'alify-header', $uri . '/js/core/header.js', array(), $ver, true );
 	wp_enqueue_script( 'alify-navigation', $uri . '/js/core/navigation.js', array( 'alify-bootstrap' ), $ver, true );
+	wp_enqueue_script( 'alify-site-controls', $uri . '/js/core/site-controls.js', array( 'alify-navigation' ), $ver, true );
 
 	if ( is_front_page() ) {
 		wp_enqueue_style( 'alify-hero', $css . '/sections/hero.css', array( 'alify-buttons' ), $ver );

@@ -36,6 +36,7 @@ function alify_register_acf_fields() {
 			array( 'key' => 'field_alify_cta_title', 'label' => __( 'Title', 'alify' ), 'name' => 'alify_cta_title', 'type' => 'text', 'default_value' => 'Have a good one in mind?' ),
 			array( 'key' => 'field_alify_cta_text', 'label' => __( 'Description', 'alify' ), 'name' => 'alify_cta_text', 'type' => 'textarea', 'rows' => 2, 'default_value' => 'Tell us what you are building. We would love to hear about it.' ),
 			array( 'key' => 'field_alify_cta_email', 'label' => __( 'Email address', 'alify' ), 'name' => 'alify_cta_email', 'type' => 'email', 'default_value' => 'hello@alify.work' ),
+			array( 'key' => 'field_alify_footer_cta_video', 'label' => __( 'Footer CTA background video (optional)', 'alify' ), 'name' => 'alify_footer_cta_video', 'type' => 'file', 'return_format' => 'url', 'library' => 'all', 'mime_types' => 'mp4,webm', 'instructions' => __( 'Upload a lightweight, muted-loop MP4 or WebM. If empty, a branded animated gradient is used.', 'alify' ) ),
 		),
 		'location' => array( array( array( 'param' => 'page_type', 'operator' => '==', 'value' => 'front_page' ) ) ),
 		'menu_order' => 0,

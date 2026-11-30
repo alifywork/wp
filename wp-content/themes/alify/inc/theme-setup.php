@@ -12,8 +12,11 @@ function alify_setup() {
 	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
 	add_theme_support( 'custom-logo', array( 'height' => 64, 'width' => 220, 'flex-height' => true, 'flex-width' => true ) );
 	register_nav_menus( array(
-		'primary' => esc_html__( 'Primary navigation', 'alify' ),
-		'footer'  => esc_html__( 'Footer navigation', 'alify' ),
+		'primary'         => esc_html__( 'Primary navigation', 'alify' ),
+		'footer'          => esc_html__( 'Legacy footer navigation', 'alify' ),
+		'footer_explore'  => esc_html__( 'Footer — Explore', 'alify' ),
+		'footer_discover' => esc_html__( 'Footer — Discover', 'alify' ),
+		'footer_legal'    => esc_html__( 'Footer — Legal', 'alify' ),
 	) );
 }
 add_action( 'after_setup_theme', 'alify_setup' );

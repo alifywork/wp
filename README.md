@@ -16,7 +16,7 @@ An original, mobile-first WordPress theme for ALIFY. Built as a lightweight besp
 3. Activate **ALIFY** under Appearance → Themes.
 4. Activate ALIFY. It automatically creates the Home, collection, About, Contact, Our Process, Blog, Privacy Policy, and Terms & Conditions Pages; the legal Pages start as drafts for review. Home becomes the static homepage if no front page is already configured, and Blog is assigned as the posts page only if none is set. Existing matching Pages are reused without overwriting their content.
 5. Review the generated Pages and ACF fields. Save **Settings → Permalinks** once after deployment.
-6. Assign a menu to the Primary navigation location under Appearance → Menus. Add a custom logo if desired. Review and write accurate content for the Privacy Policy and Terms & Conditions draft Pages before publishing them.
+6. Assign a nested menu to Primary navigation for the Services and Industries dropdowns; optional categorized footer menus are available. Add a custom logo if desired. Review and write accurate content for the Privacy Policy and Terms & Conditions draft Pages before publishing them.
 
 The theme disables the block editor and removes the standard page/post content editor, as page content is managed through ACF Pro fields. ACF field groups are registered in `inc/acf-fields.php`; the homepage layout and sections are each in their own template part.
 

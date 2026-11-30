@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ALIFY_VERSION', '1.3.0' );
+define( 'ALIFY_VERSION', '1.4.0' );
 define( 'ALIFY_DIR', get_template_directory() );
 define( 'ALIFY_URI', get_template_directory_uri() );
 
