@@ -3,7 +3,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ALIFY_PAGE_SETUP_VERSION', '1.0.0' );
+define( 'ALIFY_PAGE_SETUP_VERSION', '1.1.0' );
 
 function alify_create_starter_pages() {
 	$pages = array(
@@ -38,13 +38,18 @@ function alify_create_starter_pages() {
 			'ping_status' => 'closed',
 		), true );
 
-		if ( is_wp_error( $new_page ) || ! $new_page ) {
+		if ( is_wp_error( $new_page ) ) {
+			update_option( 'alify_page_setup_error', $new_page->get_error_message(), false );
+			return false;
+		}
+		if ( ! $new_page ) {
+			update_option( 'alify_page_setup_error', __( 'WordPress returned no Page ID while creating the ALIFY starter Pages.', 'alify' ), false );
 			return false;
 		}
 		$page_ids[ $page_data['slug'] ] = (int) $new_page;
 	}
 
-	$home_id = isset( $page_ids['home'] ) ? $page_ids['home'] : 0;
+	$home_id   = isset( $page_ids['home'] ) ? $page_ids['home'] : 0;
 	$home_page = $home_id ? get_post( $home_id ) : null;
 	if ( $home_page instanceof WP_Post && 'publish' === $home_page->post_status && ! (int) get_option( 'page_on_front' ) ) {
 		update_option( 'show_on_front', 'page' );
@@ -54,14 +59,35 @@ function alify_create_starter_pages() {
 	return true;
 }
 
-function alify_maybe_create_starter_pages() {
+function alify_maybe_create_starter_pages( $force = false ) {
 	$installed_version = get_option( 'alify_page_setup_version', '' );
-	if ( version_compare( $installed_version, ALIFY_PAGE_SETUP_VERSION, '>=' ) || ! current_user_can( 'edit_pages' ) ) {
-		return;
+	if ( $installed_version && version_compare( $installed_version, ALIFY_PAGE_SETUP_VERSION, '>=' ) ) {
+		return true;
+	}
+	if ( ! $force && ! current_user_can( 'edit_pages' ) && ! current_user_can( 'manage_options' ) ) {
+		return false;
 	}
 	if ( alify_create_starter_pages() ) {
 		update_option( 'alify_page_setup_version', ALIFY_PAGE_SETUP_VERSION, false );
+		delete_option( 'alify_page_setup_error' );
+		return true;
 	}
+	return false;
 }
-add_action( 'after_switch_theme', 'alify_maybe_create_starter_pages', 20 );
+
+function alify_create_starter_pages_after_switch( $old_name, $old_theme = null ) {
+	alify_maybe_create_starter_pages( true );
+}
+add_action( 'after_switch_theme', 'alify_create_starter_pages_after_switch', 20, 2 );
 add_action( 'admin_init', 'alify_maybe_create_starter_pages', 20 );
+
+function alify_starter_pages_admin_notice() {
+	$installed_version = get_option( 'alify_page_setup_version', '' );
+	if ( ! current_user_can( 'manage_options' ) || ( $installed_version && version_compare( $installed_version, ALIFY_PAGE_SETUP_VERSION, '>=' ) ) ) {
+		return;
+	}
+	$error = get_option( 'alify_page_setup_error', '' );
+	$message = $error ? sprintf( __( 'ALIFY could not finish creating its starter Pages: %s. The setup will retry on a later admin visit.', 'alify' ), $error ) : __( 'ALIFY starter Pages are still pending. They will be created automatically when an administrator with Page permissions visits the dashboard.', 'alify' );
+	echo '<div class="notice notice-warning"><p>' . esc_html( $message ) . '</p></div>';
+}
+add_action( 'admin_notices', 'alify_starter_pages_admin_notice' );
