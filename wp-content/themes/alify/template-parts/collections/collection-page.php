@@ -9,6 +9,7 @@ $configs = array(
 );
 if ( ! isset( $configs[ $collection_type ] ) ) return;
 $config = $configs[ $collection_type ];
+$collection_modifier = sanitize_html_class( str_replace( '_', '-', preg_replace( '/^alify_/', '', $collection_type ) ) );
 $page_intro = alify_get_field( 'alify_page_intro' );
 $page_body  = alify_get_field( 'alify_page_body' );
 $terms = $config['taxonomy'] ? get_terms( array( 'taxonomy' => $config['taxonomy'], 'hide_empty' => true ) ) : array();
@@ -21,7 +22,7 @@ $query = new WP_Query( array(
 	'order' => 'ASC',
 ) );
 ?>
-<main id="main-content" class="container content-wrap collection-page">
+<main id="main-content" class="container content-wrap collection-page collection-page--<?php echo esc_attr( $collection_modifier ); ?>">
 	<header class="page-heading collection-heading">
 		<p class="eyebrow"><?php echo esc_html( alify_get_field( 'alify_page_kicker', get_bloginfo( 'name' ) ) ); ?></p>
 		<h1><?php the_title(); ?></h1>

@@ -16,7 +16,10 @@ defined( 'ABSPATH' ) || exit;
 		<div class="container">
 			<div class="brand-lockup">
 				<?php if ( has_custom_logo() ) : the_custom_logo(); else : ?>
-					<a class="brand-wordmark" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?> home">ALIFY<span class="brand-dot">.</span></a>
+					<a class="site-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php esc_attr_e( 'ALIFY home', 'alify' ); ?>">
+						<img class="site-brand-image site-brand-image-default" src="<?php echo esc_url( ALIFY_URI . '/assets/images/logo/dark-logo.png' ); ?>" alt="" width="469" height="125" fetchpriority="high">
+						<img class="site-brand-image site-brand-image-sticky" src="<?php echo esc_url( ALIFY_URI . '/assets/images/logo/sticky-logo.png' ); ?>" alt="" width="469" height="125" aria-hidden="true">
+					</a>
 				<?php endif; ?>
 			</div>
 			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#alify-navigation" aria-controls="alify-navigation" aria-expanded="false" aria-label="<?php esc_attr_e( 'Toggle navigation', 'alify' ); ?>">

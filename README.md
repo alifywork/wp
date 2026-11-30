@@ -6,6 +6,8 @@ An original, mobile-first WordPress theme for ALIFY — a modern digital studio.
 - WordPress theme templates with separated PHP modules and section partials
 - ACF Pro local field groups for homepage, collection pages, and custom content types
 - Local Bootstrap 5.3.9, GSAP 3.15.1, and Manrope / Montserrat / Poppins WOFF + WOFF2 files
+- Brand logos and favicons provided locally in `assets/images/logo/` and `assets/favicons/`
+- Modular CSS by component, page, and homepage section; JavaScript split into core, section, and page modules
 - No external CDN requests and no build step
 
 ## Install

@@ -1,7 +1,7 @@
 <?php
 /** Case study detail view. */
 ?>
-<main id="main-content" class="container content-wrap single-content">
+<main id="main-content" class="container content-wrap single-content single-content--case-study">
 	<?php while ( have_posts() ) : the_post(); $image = alify_image_url( alify_get_field( 'alify_case_image' ) ); $metrics = alify_get_field( 'alify_case_metrics', array() ); $terms = get_the_terms( get_the_ID(), 'alify_case_study_category' ); ?>
 		<article <?php post_class(); ?>><header class="single-heading"><p class="eyebrow"><?php esc_html_e( 'Case study', 'alify' ); ?></p><h1><?php the_title(); ?></h1><p class="single-intro"><?php echo esc_html( alify_get_field( 'alify_case_intro', '' ) ); ?></p>
 			<?php if ( alify_get_field( 'alify_case_client' ) ) : ?><p class="case-client"><strong><?php esc_html_e( 'Client', 'alify' ); ?>:</strong> <?php echo esc_html( alify_get_field( 'alify_case_client' ) ); ?></p><?php endif; ?>

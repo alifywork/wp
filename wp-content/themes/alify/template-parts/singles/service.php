@@ -1,7 +1,7 @@
 <?php
 /** Service detail view. */
 ?>
-<main id="main-content" class="container content-wrap single-content">
+<main id="main-content" class="container content-wrap single-content single-content--service">
 	<?php while ( have_posts() ) : the_post(); $image = alify_image_url( alify_get_field( 'alify_service_image' ) ); $highlights = alify_get_field( 'alify_service_highlights', array() ); ?>
 		<article <?php post_class(); ?>><header class="single-heading"><p class="eyebrow"><?php esc_html_e( 'What we do', 'alify' ); ?></p><h1><?php the_title(); ?></h1><p class="single-intro"><?php echo esc_html( alify_get_field( 'alify_service_intro', '' ) ); ?></p></header>
 			<?php if ( $image ) : ?><img class="single-cover" src="<?php echo esc_url( $image ); ?>" alt="" fetchpriority="high"><?php endif; ?>

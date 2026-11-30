@@ -10,10 +10,10 @@
   padding: 27px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: #fff;
+  background: var(--color-white);
 }
 .testimonial-quote-mark {
-  color: var(--coral);
+  color: var(--color-primary);
   font-family: Georgia, serif;
   font-size: 3.2rem;
   line-height: .8;
@@ -43,8 +43,8 @@
 .testimonial-avatar {
   display: grid;
   place-items: center;
-  background: var(--lime);
-  color: var(--ink);
+  background: var(--color-accent);
+  color: var(--color-black);
   font-family: var(--font-accent);
   font-size: .8rem;
   font-weight: 600;
@@ -59,4 +59,9 @@
 .testimonial-author div span {
   color: var(--muted);
   font-size: .69rem;
+}
+@media (max-width: 575.98px) {
+  .testimonial-card {
+    padding: 23px;
+  }
 }

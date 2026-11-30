@@ -9,6 +9,7 @@ $email = sanitize_email( alify_get_field( 'alify_cta_email', 'hello@alify.work' 
 		<h2><?php echo esc_html( alify_get_field( 'alify_cta_title', __( 'Have a good one in mind?', 'alify' ) ) ); ?></h2>
 		<p><?php echo esc_html( alify_get_field( 'alify_cta_text', __( 'Tell us what you are building. We would love to hear about it.', 'alify' ) ) ); ?></p>
 		<a class="button button-light" href="mailto:<?php echo esc_attr( $email ); ?>"><?php esc_html_e( 'Let’s make it happen', 'alify' ); ?><span aria-hidden="true">↗</span></a></div>
-		<div class="contact-side-note" aria-hidden="true">ALIFY®<br>STUDIO · 2026</div>
+		<img class="contact-logo" src="<?php echo esc_url( ALIFY_URI . '/assets/images/logo/light-logo.png' ); ?>" alt="" width="469" height="125" loading="lazy" aria-hidden="true">
+		<div class="contact-side-note" aria-hidden="true">STUDIO · KARACHI · EVERYWHERE</div>
 	</div></div>
 </section>

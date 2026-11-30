@@ -32,7 +32,7 @@
   padding: 7px 13px;
   border: 1px solid var(--line);
   border-radius: 50px;
-  background: #fff;
+  background: var(--color-white);
   color: #5d586e;
   font-family: var(--font-accent);
   font-size: .68rem;
@@ -57,19 +57,19 @@
   padding: 12px 12px 21px;
   border: 1px solid var(--line);
   border-radius: 17px;
-  background: #fff;
+  background: var(--color-white);
   transition: transform .25s ease, box-shadow .25s ease;
 }
 .collection-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 17px 40px rgba(51, 40, 126, .09);
+  box-shadow: 0 17px 40px rgba(15, 52, 115, .09);
   color: var(--ink);
 }
 .collection-card-image {
   overflow: hidden;
   aspect-ratio: 1.38;
   border-radius: 11px;
-  background: linear-gradient(135deg, #dddafa, #f9c8b9 58%, #e7ff8a);
+  background: linear-gradient(135deg, var(--color-lavender), var(--color-accent) 58%, var(--color-accent));
 }
 .collection-card-image img {
   width: 100%;
@@ -86,7 +86,7 @@
   align-items: flex-end;
   justify-content: space-between;
   padding: 17px;
-  color: rgba(48, 36, 119, .65);
+  color: rgba(15, 52, 115, .65);
   font-family: var(--font-heading);
   font-size: 1.15rem;
   font-weight: 700;
@@ -129,8 +129,11 @@
 }
 .empty-state {
   padding: 30px;
-  border: 1px dashed #cbc7dd;
+  border: 1px dashed var(--color-line);
   border-radius: 15px;
   color: var(--muted);
   text-align: center;
+}
+
+@media (max-width:575.98px) {.collection-card{padding:9px 9px 17px}.collection-card h2{font-size:1.25rem}
 }

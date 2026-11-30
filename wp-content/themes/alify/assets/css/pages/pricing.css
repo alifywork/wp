@@ -11,19 +11,19 @@
   padding: 31px 28px 27px;
   border: 1px solid var(--line);
   border-radius: 17px;
-  background: #fff;
+  background: var(--color-white);
 }
 .pricing-card.is-featured {
-  border-color: var(--purple);
-  box-shadow: 0 16px 40px rgba(51, 40, 126, .1);
+  border-color: var(--color-primary);
+  box-shadow: 0 16px 40px rgba(15, 52, 115, .1);
 }
 .pricing-featured-label {
   align-self: flex-start;
   margin: -2px 0 18px;
   padding: 5px 10px;
   border-radius: 50px;
-  background: var(--lime);
-  color: var(--ink);
+  background: var(--color-accent);
+  color: var(--color-black);
   font-family: var(--font-accent);
   font-size: .62rem;
   font-weight: 600;
@@ -72,11 +72,16 @@
 .pricing-features li::before {
   position: absolute;
   left: 0;
-  color: var(--purple);
+  color: var(--color-primary);
   content: '✓';
   font-weight: 700;
 }
 .pricing-button {
   justify-content: space-between;
   margin-top: auto;
+}
+@media (max-width: 575.98px) {
+  .pricing-card {
+    padding: 26px 23px;
+  }
 }

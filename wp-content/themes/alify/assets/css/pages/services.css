@@ -1,0 +1,13 @@
+.collection-page--service .collection-card {
+  border-top: 3px solid var(--color-primary);
+}
+.collection-page--service .collection-card-image {
+  background: linear-gradient(135deg, var(--color-lavender), var(--color-accent));
+}
+.collection-page--service .card-link {
+  color: var(--color-primary);
+}
+.single-content--service .single-heading {
+  padding-left: 20px;
+  border-left: 3px solid var(--color-primary);
+}

@@ -86,7 +86,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--coral);
+  background: var(--color-primary);
   content: '';
 }
 .single-cta {
@@ -138,4 +138,7 @@
 .case-section h2 {
   margin: 0 0 14px;
   font-size: 2rem;
+}
+
+@media (max-width:575.98px) {.single-heading{margin-bottom:30px}.single-cover{margin-bottom:35px;border-radius:14px}.single-highlights ul{grid-template-columns:1fr}.single-cta{align-items:flex-start;flex-direction:column;margin-top:42px;padding:24px}.single-cta h2{font-size:1.5rem}
 }

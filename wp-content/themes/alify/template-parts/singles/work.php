@@ -1,7 +1,7 @@
 <?php
 /** Work detail view. */
 ?>
-<main id="main-content" class="container content-wrap single-content">
+<main id="main-content" class="container content-wrap single-content single-content--work">
 	<?php while ( have_posts() ) : the_post(); $image = alify_image_url( alify_get_field( 'alify_work_image' ) ); $terms = get_the_terms( get_the_ID(), 'alify_work_category' ); $tags = get_the_terms( get_the_ID(), 'alify_work_tag' ); ?>
 		<article <?php post_class(); ?>><header class="single-heading"><p class="eyebrow"><?php esc_html_e( 'Selected work', 'alify' ); ?></p><h1><?php the_title(); ?></h1><p class="single-intro"><?php echo esc_html( alify_get_field( 'alify_work_intro', '' ) ); ?></p>
 			<div class="single-facts"><?php foreach ( array( __( 'Client', 'alify' ) => alify_get_field( 'alify_work_client' ), __( 'Year', 'alify' ) => alify_get_field( 'alify_work_year' ), __( 'Our role', 'alify' ) => alify_get_field( 'alify_work_role' ) ) as $label => $value ) : if ( $value ) : ?><span><small><?php echo esc_html( $label ); ?></small><?php echo esc_html( $value ); ?></span><?php endif; endforeach; ?></div>

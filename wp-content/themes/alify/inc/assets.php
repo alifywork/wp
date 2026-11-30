@@ -1,32 +1,90 @@
 <?php
-/** Enqueue local theme assets. */
+/** Enqueue local assets by component and current page. */
 
 defined( 'ABSPATH' ) || exit;
 
 function alify_enqueue_assets() {
-	$uri  = ALIFY_URI . '/assets';
-	$css  = $uri . '/css';
-	$ver  = ALIFY_VERSION;
+	$uri = ALIFY_URI . '/assets';
+	$css = $uri . '/css';
+	$ver = ALIFY_VERSION;
 
 	wp_enqueue_style( 'alify-bootstrap', $uri . '/vendor/bootstrap/bootstrap.min.css', array(), '5.3.9' );
 	wp_enqueue_style( 'alify-fonts', $css . '/fonts.css', array(), $ver );
 	wp_enqueue_style( 'alify-base', $css . '/base.css', array( 'alify-bootstrap', 'alify-fonts' ), $ver );
-	wp_enqueue_style( 'alify-header', $css . '/header.css', array( 'alify-base' ), $ver );
-	wp_enqueue_style( 'alify-home', $css . '/home.css', array( 'alify-header' ), $ver );
-	wp_enqueue_style( 'alify-footer', $css . '/footer.css', array( 'alify-home' ), $ver );
-	wp_enqueue_style( 'alify-content', $css . '/content.css', array( 'alify-footer' ), $ver );
-	wp_enqueue_style( 'alify-collections', $css . '/collections.css', array( 'alify-content' ), $ver );
-	wp_enqueue_style( 'alify-singles', $css . '/singles.css', array( 'alify-collections' ), $ver );
-	wp_enqueue_style( 'alify-testimonials', $css . '/testimonials.css', array( 'alify-singles' ), $ver );
-	wp_enqueue_style( 'alify-faqs', $css . '/faqs.css', array( 'alify-testimonials' ), $ver );
-	wp_enqueue_style( 'alify-pricing', $css . '/pricing.css', array( 'alify-faqs' ), $ver );
-	wp_enqueue_style( 'alify-responsive', $css . '/responsive.css', array( 'alify-pricing' ), $ver );
+	wp_enqueue_style( 'alify-header', $css . '/components/header.css', array( 'alify-base' ), $ver );
+	wp_enqueue_style( 'alify-buttons', $css . '/components/buttons.css', array( 'alify-header' ), $ver );
+	wp_enqueue_style( 'alify-footer', $css . '/components/footer.css', array( 'alify-buttons' ), $ver );
+	wp_enqueue_style( 'alify-content', $css . '/pages/content.css', array( 'alify-footer' ), $ver );
 
 	wp_enqueue_script( 'alify-bootstrap', $uri . '/vendor/bootstrap/bootstrap.bundle.min.js', array(), '5.3.9', true );
-	wp_enqueue_script( 'alify-gsap', $uri . '/vendor/gsap/gsap.min.js', array(), '3.15.1', true );
-	wp_enqueue_script( 'alify-main', $uri . '/js/theme.js', array( 'alify-bootstrap', 'alify-gsap' ), $ver, true );
+	wp_enqueue_script( 'alify-header', $uri . '/js/core/header.js', array(), $ver, true );
+	wp_enqueue_script( 'alify-navigation', $uri . '/js/core/navigation.js', array( 'alify-bootstrap' ), $ver, true );
+
+	if ( is_front_page() ) {
+		wp_enqueue_style( 'alify-hero', $css . '/sections/hero.css', array( 'alify-buttons' ), $ver );
+		wp_enqueue_style( 'alify-home-services', $css . '/sections/services.css', array( 'alify-hero' ), $ver );
+		wp_enqueue_style( 'alify-about', $css . '/sections/about.css', array( 'alify-home-services' ), $ver );
+		wp_enqueue_style( 'alify-contact', $css . '/sections/contact.css', array( 'alify-about' ), $ver );
+		wp_enqueue_script( 'alify-gsap', $uri . '/vendor/gsap/gsap.min.js', array(), '3.15.1', true );
+		wp_enqueue_script( 'alify-home-hero', $uri . '/js/sections/hero.js', array( 'alify-gsap' ), $ver, true );
+		wp_enqueue_script( 'alify-section-reveals', $uri . '/js/sections/reveal.js', array( 'alify-gsap' ), $ver, true );
+	}
+
+	$collection_pages = array( 'services', 'work', 'industries', 'case-studies' );
+	$collection_singles = array( 'alify_service', 'alify_work', 'alify_industry', 'alify_case_study' );
+	$collection_taxonomies = array( 'alify_work_category', 'alify_work_tag', 'alify_industry_category', 'alify_case_study_category' );
+	if ( is_page( $collection_pages ) || is_singular( $collection_singles ) || is_tax( $collection_taxonomies ) ) {
+		wp_enqueue_style( 'alify-collections', $css . '/pages/collections.css', array( 'alify-content' ), $ver );
+	}
+	if ( is_page( 'services' ) ) {
+		wp_enqueue_style( 'alify-page-services', $css . '/pages/services.css', array( 'alify-collections' ), $ver );
+	}
+	if ( is_page( 'work' ) ) {
+		wp_enqueue_style( 'alify-page-work', $css . '/pages/work.css', array( 'alify-collections' ), $ver );
+	}
+	if ( is_page( 'industries' ) ) {
+		wp_enqueue_style( 'alify-page-industries', $css . '/pages/industries.css', array( 'alify-collections' ), $ver );
+	}
+	if ( is_page( 'case-studies' ) ) {
+		wp_enqueue_style( 'alify-page-case-studies', $css . '/pages/case-studies.css', array( 'alify-collections' ), $ver );
+	}
+	if ( is_singular( $collection_singles ) ) {
+		wp_enqueue_style( 'alify-single-content', $css . '/pages/singles.css', array( 'alify-collections' ), $ver );
+	}
+	if ( is_singular( 'alify_service' ) ) {
+		wp_enqueue_style( 'alify-single-service', $css . '/pages/services.css', array( 'alify-single-content' ), $ver );
+	}
+	if ( is_singular( 'alify_work' ) ) {
+		wp_enqueue_style( 'alify-single-work', $css . '/pages/work.css', array( 'alify-single-content' ), $ver );
+	}
+	if ( is_singular( 'alify_industry' ) ) {
+		wp_enqueue_style( 'alify-single-industry', $css . '/pages/industries.css', array( 'alify-single-content' ), $ver );
+	}
+	if ( is_singular( 'alify_case_study' ) ) {
+		wp_enqueue_style( 'alify-single-case-study', $css . '/pages/case-studies.css', array( 'alify-single-content' ), $ver );
+	}
+
+	if ( is_page( 'testimonials' ) ) {
+		wp_enqueue_style( 'alify-testimonials', $css . '/pages/testimonials.css', array( 'alify-content' ), $ver );
+	}
+	if ( is_page( 'faqs' ) ) {
+		wp_enqueue_style( 'alify-faqs', $css . '/pages/faqs.css', array( 'alify-content' ), $ver );
+		wp_enqueue_script( 'alify-faqs', $uri . '/js/pages/faqs.js', array(), $ver, true );
+	}
+	if ( is_page( 'pricing' ) ) {
+		wp_enqueue_style( 'alify-pricing', $css . '/pages/pricing.css', array( 'alify-content', 'alify-buttons' ), $ver );
+	}
 }
 add_action( 'wp_enqueue_scripts', 'alify_enqueue_assets' );
+
+function alify_add_theme_favicons() {
+	$favicons = ALIFY_URI . '/assets/favicons/';
+	printf( "\n<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"%s\">\n", esc_url( $favicons . 'favicon-32x32.png' ) );
+	printf( "<link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"%s\">\n", esc_url( $favicons . 'favicon-192x192.png' ) );
+	printf( "<link rel=\"icon\" type=\"image/png\" sizes=\"512x512\" href=\"%s\">\n", esc_url( $favicons . 'favicon-512x512.png' ) );
+	printf( "<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"%s\">\n", esc_url( $favicons . 'apple-touch-icon.png' ) );
+}
+add_action( 'wp_head', 'alify_add_theme_favicons', 2 );
 
 function alify_preload_fonts() {
 	$font = ALIFY_URI . '/assets/vendor/fonts';

@@ -1,7 +1,7 @@
 <?php
 /** Industry detail view. */
 ?>
-<main id="main-content" class="container content-wrap single-content">
+<main id="main-content" class="container content-wrap single-content single-content--industry">
 	<?php while ( have_posts() ) : the_post(); $image = alify_image_url( alify_get_field( 'alify_industry_image' ) ); $capabilities = alify_get_field( 'alify_industry_capabilities', array() ); $terms = get_the_terms( get_the_ID(), 'alify_industry_category' ); ?>
 		<article <?php post_class(); ?>><header class="single-heading"><p class="eyebrow"><?php esc_html_e( 'Industries', 'alify' ); ?></p><h1><?php the_title(); ?></h1><p class="single-intro"><?php echo esc_html( alify_get_field( 'alify_industry_intro', '' ) ); ?></p>
 			<?php if ( $terms && ! is_wp_error( $terms ) ) : ?><p class="single-taxonomy"><?php foreach ( $terms as $term ) : ?><a href="<?php echo esc_url( get_term_link( $term ) ); ?>"><?php echo esc_html( $term->name ); ?></a><?php endforeach; ?></p><?php endif; ?></header>

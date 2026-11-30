@@ -7,7 +7,7 @@ $email = sanitize_email( alify_get_home_field( 'alify_cta_email', 'hello@alify.w
 	<div class="container">
 		<div class="footer-main row align-items-end gy-4">
 			<div class="col-lg-7">
-				<a class="brand-wordmark footer-wordmark" href="<?php echo esc_url( home_url( '/' ) ); ?>">ALIFY<span class="brand-dot">.</span></a>
+				<a class="footer-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'ALIFY home', 'alify' ); ?>"><img src="<?php echo esc_url( ALIFY_URI . '/assets/images/logo/dark-logo.png' ); ?>" alt="ALIFY" width="469" height="125" loading="lazy"></a>
 				<p class="footer-note"><?php esc_html_e( 'Independent minds. Improbable ideas. Impact that lasts.', 'alify' ); ?></p>
 			</div>
 			<div class="col-lg-5 text-lg-end">

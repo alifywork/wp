@@ -39,5 +39,11 @@ The **ALIFY — Home page** group is registered in `inc/acf-fields.php` and only
 
 Templates supply polished starter copy if a field is empty. To keep the design easy to evolve, homepage sections live in their own files under `template-parts/sections/`; page listings and single-entry layouts are separated under `template-parts/collections/` and `template-parts/singles/`. Styles are split by component in `assets/css/`.
 
+## Brand assets, tokens, and code organization
+- Brand logos are in `assets/images/logo/`: `dark-logo.png` is used on light surfaces and in the footer, `sticky-logo.png` replaces it after scrolling, and `light-logo.png` appears on the dark contact panel.
+- The supplied PNG favicons are in `assets/favicons/` and are linked from `wp_head` automatically.
+- Brand colors are CSS custom properties in `assets/css/base.css`: `--color-primary` (#7D39EB), `--color-accent` (#C6FF33), `--color-navy` (#0F3473), `--color-black` (#000000), and `--color-white` (#FFFFFF). Font family tokens (`--font-manrope`, `--font-montserrat`, `--font-poppins`) are defined there too.
+- CSS is separated into `components/`, `sections/` (one file per homepage section), and `pages/`. JavaScript is split into `core/`, `sections/`, and page-specific files; scripts load only where needed.
+
 ## Local libraries and typography
 Bootstrap CSS/JS, GSAP core, and Manrope / Montserrat / Poppins in WOFF and WOFF2 formats are in `assets/vendor/`. No CDN calls are made. Vendor versions and license pointers are documented in `assets/vendor/README.txt`; retain their license notices when redistributing.
