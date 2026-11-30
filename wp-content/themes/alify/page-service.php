@@ -4,10 +4,14 @@
  * Template Post Type: page
  */
 defined( 'ABSPATH' ) || exit;
-if ( ! function_exists( 'get_field' ) ) {
-	get_template_part( 'template-parts/pages/basic-template' );
-	return;
-}
 get_header();
-get_template_part( 'template-parts/singles/service-acf' );
-get_footer();
+?>
+<main id="main-content">
+	<?php while ( have_posts() ) : the_post(); ?>
+		<article <?php post_class(); ?>>
+			<h1><?php the_title(); ?></h1>
+			<?php the_content(); ?>
+		</article>
+	<?php endwhile; ?>
+</main>
+<?php get_footer();

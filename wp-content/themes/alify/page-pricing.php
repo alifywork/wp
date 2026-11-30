@@ -3,8 +3,15 @@
  * Template Name: ALIFY — Pricing
  * Template Post Type: page
  */
-/** Pricing landing page at /pricing/. */
 defined( 'ABSPATH' ) || exit;
 get_header();
-get_template_part( 'template-parts/collections/pricing-page' );
-get_footer();
+?>
+<main id="main-content">
+	<?php while ( have_posts() ) : the_post(); ?>
+		<article <?php post_class(); ?>>
+			<h1><?php the_title(); ?></h1>
+			<?php the_content(); ?>
+		</article>
+	<?php endwhile; ?>
+</main>
+<?php get_footer();

@@ -1,1 +1,0 @@
-GSAP is distributed under the GreenSock Standard License. The license terms are included with GSAP's official distribution and are available at https://gsap.com/standard-license. GSAP distribution files are provided locally in this theme; review the applicable license before production/commercial use.

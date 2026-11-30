@@ -1,6 +1,14 @@
 <?php
-/** Single industry URL: /industries/{primary-type}/{industry-slug}/. */
+/** Minimal industry output; ACF editing remains available in admin. */
 defined( 'ABSPATH' ) || exit;
 get_header();
-get_template_part( 'template-parts/singles/industry' );
-get_footer();
+?>
+<main id="main-content">
+	<?php while ( have_posts() ) : the_post(); ?>
+		<article <?php post_class(); ?>>
+			<h1><?php the_title(); ?></h1>
+			<?php the_content(); ?>
+		</article>
+	<?php endwhile; ?>
+</main>
+<?php get_footer();
