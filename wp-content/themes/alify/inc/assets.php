@@ -85,6 +85,7 @@ function alify_enqueue_assets() {
 	if ( is_page( array( 'about', 'contact', 'process', 'blog', 'privacy-policy', 'terms-conditions' ) ) || is_home() ) {
 		wp_enqueue_style( 'alify-brand-pages', $css . '/pages/brand-pages.css', array( 'alify-content', 'alify-buttons' ), $ver );
 	}
+	wp_enqueue_style( 'alify-flat-design', $css . '/components/flat-design.css', array( 'alify-content' ), $ver );
 }
 add_action( 'wp_enqueue_scripts', 'alify_enqueue_assets' );
 
