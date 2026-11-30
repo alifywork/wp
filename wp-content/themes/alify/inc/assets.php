@@ -56,6 +56,9 @@ function alify_enqueue_assets() {
 	if ( is_singular( $collection_singles ) ) {
 		wp_enqueue_style( 'alify-single-content', $css . '/pages/singles.css', array( 'alify-collections' ), $ver );
 	}
+	if ( is_singular( array( 'alify_service', 'alify_work' ) ) || is_page_template( array( 'page-service.php', 'page-single-project.php' ) ) ) {
+		wp_enqueue_style( 'alify-acf-details', $css . '/pages/acf-details.css', array( 'alify-content' ), $ver );
+	}
 	if ( is_singular( 'alify_service' ) ) {
 		wp_enqueue_style( 'alify-single-service', $css . '/pages/services.css', array( 'alify-single-content' ), $ver );
 	}

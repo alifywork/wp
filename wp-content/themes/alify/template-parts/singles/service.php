@@ -1,5 +1,9 @@
 <?php
 /** Service detail view. */
+if ( function_exists( 'get_field' ) && ( get_field( 'inner_hero' ) || get_field( 'svc_overview' ) || get_field( 'process_deliverables' ) || get_field( 'svc_packages' ) || get_field( 'process_overview' ) || get_field( 'svc_tools' ) || get_field( 'svc_projects' ) || get_field( 'svc_price' ) || get_field( 'svc_quote' ) || get_field( 'home_faq' ) || get_field( 'svc_related' ) ) ) {
+	get_template_part( 'template-parts/singles/service-acf' );
+	return;
+}
 ?>
 <main id="main-content" class="container content-wrap single-content single-content--service">
 	<?php while ( have_posts() ) : the_post(); $image = alify_image_url( alify_get_field( 'alify_service_image' ) ); $highlights = alify_get_field( 'alify_service_highlights', array() ); ?>

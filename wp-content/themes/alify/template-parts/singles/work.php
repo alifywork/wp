@@ -1,5 +1,9 @@
 <?php
 /** Work detail view. */
+if ( function_exists( 'get_field' ) && ( get_field( 'inner_hero' ) || get_field( 'sproj_meta' ) || get_field( 'svc_overview' ) || get_field( 'process_overview' ) || get_field( 'sproj_gallery' ) || get_field( 'svc_projects' ) || get_field( 'svc_quote' ) || get_field( 'sproj_pager' ) || get_field( 'sproj_related' ) ) ) {
+	get_template_part( 'template-parts/singles/work-acf' );
+	return;
+}
 ?>
 <main id="main-content" class="container content-wrap single-content single-content--work">
 	<?php while ( have_posts() ) : the_post(); $image = alify_image_url( alify_get_field( 'alify_work_image' ) ); $terms = get_the_terms( get_the_ID(), 'alify_work_category' ); $tags = get_the_terms( get_the_ID(), 'alify_work_tag' ); ?>

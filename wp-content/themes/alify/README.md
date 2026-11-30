@@ -8,7 +8,7 @@
 1. Upload/clone this `alify` directory to `wp-content/themes/alify`.
 2. Activate ACF Pro, then activate ALIFY.
 3. Activate ALIFY. On first activation (or the next admin visit), it creates Home, collection, About, Contact, Our Process, Blog, Privacy Policy, and Terms & Conditions Pages once; the two legal Pages start as drafts for review. Home is selected as the static front page only if no front page is already configured, and Blog becomes the posts page only if none is already selected. Existing Pages with matching slugs are reused and never overwritten.
-4. Review the generated Pages and their ACF fields under **Pages**.
+4. Review the generated Pages and their ACF fields under **Pages**. The Service Detail and Single Project draft preview templates render the same ACF-driven layouts as the live Service and Work entries.
 5. Assign a nested menu to **Primary navigation** to populate the Services and Industries dropdowns. Optional footer menus can be assigned to **Footer — Explore**, **Footer — Discover**, and **Footer — Legal**; useful published-page links are provided automatically when those menu locations are empty.
 6. Optionally add a custom logo at **Appearance → Customize → Site Identity**; the supplied ALIFY logos are used by default.
 
